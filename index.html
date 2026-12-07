@@ -1,0 +1,1358 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>𓆩 JIZZAX VIBE 𓆪</title>
+  <style>
+    :root {
+      --bg: #0c0a09;
+      --surface: #171412;
+      --surface-2: #221d1a;
+      --text: #fafaf9;
+      --muted: #a8a29e;
+      --accent: #f97316;
+      --accent-2: #fbbf24;
+      --accent-soft: rgba(249, 115, 22, 0.16);
+      --border: rgba(255, 255, 255, 0.1);
+      --radius: 20px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button, input, select, textarea { font-family: inherit; }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(12, 10, 9, 0.85);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 12px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      font-weight: 900;
+      font-size: 16px;
+      letter-spacing: 0.6px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .qr-pill {
+      font-size: 11px;
+      font-weight: 700;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      padding: 3px 9px;
+      border-radius: 999px;
+      color: var(--accent-2);
+    }
+
+    .controls-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .lang-switch {
+      display: inline-flex;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 3px;
+    }
+
+    .lang-btn {
+      border: none;
+      background: transparent;
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .lang-btn.active {
+      background: var(--accent);
+      color: #0c0a09;
+    }
+
+    .saved-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 7px 13px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .saved-btn.active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent-2);
+    }
+
+    .saved-count {
+      background: var(--accent);
+      color: #0c0a09;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 1px 7px;
+      border-radius: 999px;
+    }
+
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 20px 18px 64px;
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      border-radius: 28px;
+      padding: 46px 26px;
+      border: 1px solid rgba(251, 191, 36, 0.22);
+      background:
+        radial-gradient(circle at 82% 20%, rgba(249, 115, 22, 0.28), transparent 45%),
+        radial-gradient(circle at 15% 85%, rgba(251, 191, 36, 0.14), transparent 45%),
+        linear-gradient(145deg, #1c1613 0%, #120f0d 100%);
+      margin-bottom: 26px;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.9px;
+      text-transform: uppercase;
+      color: var(--accent-2);
+      background: rgba(251, 191, 36, 0.1);
+      border: 1px solid rgba(251, 191, 36, 0.28);
+      padding: 6px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    .hero h1 {
+      font-size: clamp(26px, 4.4vw, 44px);
+      line-height: 1.14;
+      font-weight: 900;
+      max-width: 840px;
+      margin-bottom: 12px;
+    }
+
+    .hero p {
+      color: #d6d3d1;
+      font-size: 15px;
+      max-width: 660px;
+      margin-bottom: 22px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #0c0a09;
+      border: none;
+      padding: 12px 20px;
+      border-radius: 12px;
+      font-weight: 800;
+      font-size: 14px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .btn-primary:hover { filter: brightness(1.06); }
+
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 12px 18px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .btn-ghost:hover { background: rgba(255, 255, 255, 0.12); }
+
+    .section-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin: 30px 0 14px;
+    }
+
+    .section-kicker {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 1.3px;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    .section-title {
+      font-size: 22px;
+      font-weight: 800;
+    }
+
+    .cat-tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 12px;
+    }
+
+    .cat-tab {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 10px 16px;
+      border-radius: 14px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: 0.2s;
+    }
+
+    .cat-tab.active {
+      background: var(--accent);
+      color: #0c0a09;
+      border-color: var(--accent);
+    }
+
+    .mood-bar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+
+    .mood-chip {
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--muted);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .mood-chip.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent-2);
+      font-weight: 700;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(249, 115, 22, 0.45);
+    }
+
+    .card-visual {
+      height: 170px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      color: #fff;
+    }
+
+    .card-top-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .badge-tag {
+      font-size: 11px;
+      font-weight: 800;
+      background: rgba(12, 10, 9, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      backdrop-filter: blur(6px);
+      padding: 5px 10px;
+      border-radius: 999px;
+      letter-spacing: 0.4px;
+    }
+
+    .heart-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: rgba(12, 10, 9, 0.72);
+      color: #fff;
+      font-size: 17px;
+      font-weight: 700;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      transition: transform 0.15s;
+    }
+
+    .heart-btn:hover { transform: scale(1.07); }
+    .heart-btn.saved {
+      color: #fb7185;
+      border-color: rgba(251, 113, 133, 0.5);
+    }
+
+    .visual-bottom-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .gallery-strip {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .gallery-pill {
+      font-size: 10px;
+      font-weight: 700;
+      background: rgba(12, 10, 9, 0.55);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      padding: 3px 8px;
+      border-radius: 999px;
+    }
+
+    .reel-chip-btn {
+      border: 1px solid rgba(251, 191, 36, 0.5);
+      background: rgba(12, 10, 9, 0.78);
+      color: var(--accent-2);
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+
+    .reel-chip-btn:hover {
+      background: var(--accent);
+      color: #0c0a09;
+      border-color: var(--accent);
+    }
+
+    .card-body {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1;
+    }
+
+    .card-meta {
+      font-size: 12px;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .card-title {
+      font-size: 18px;
+      font-weight: 800;
+      line-height: 1.25;
+    }
+
+    .card-desc {
+      font-size: 14px;
+      color: #d6d3d1;
+    }
+
+    .gem-box {
+      background: var(--surface-2);
+      border-left: 3px solid var(--accent-2);
+      padding: 9px 11px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      color: #e7e5e4;
+    }
+
+    .gem-label {
+      font-weight: 800;
+      color: var(--accent-2);
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    .tags-row {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-top: auto;
+      padding-top: 4px;
+    }
+
+    .mini-tag {
+      font-size: 11px;
+      font-weight: 600;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .card-footer {
+      display: flex;
+      gap: 8px;
+      padding: 0 16px 16px;
+    }
+
+    .btn-card {
+      flex: 1;
+      padding: 9px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+      transition: 0.15s;
+    }
+
+    .btn-card:hover { border-color: rgba(255, 255, 255, 0.25); }
+
+    .btn-card.primary {
+      background: var(--text);
+      color: var(--bg);
+      border-color: var(--text);
+    }
+
+    .journal-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 16px;
+    }
+
+    .journal-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+
+    .journal-art {
+      height: 126px;
+      display: flex;
+      align-items: flex-end;
+      padding: 12px;
+      color: #fff;
+      font-weight: 800;
+      font-size: 13px;
+    }
+
+    .journal-content { padding: 14px; }
+
+    .journal-cat {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--accent-2);
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      margin-bottom: 4px;
+    }
+
+    .journal-title {
+      font-size: 16px;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .journal-text {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .reviews-wrap {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 18px;
+      align-items: start;
+    }
+
+    @media (max-width: 820px) {
+      .reviews-wrap { grid-template-columns: 1fr; }
+    }
+
+    .reviews-list { display: grid; gap: 12px; }
+
+    .review-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+    }
+
+    .review-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+      font-size: 13px;
+    }
+
+    .stars { color: var(--accent-2); font-weight: 800; }
+
+    .review-form {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      display: grid;
+      gap: 10px;
+    }
+
+    .review-form input,
+    .review-form select,
+    .review-form textarea {
+      width: 100%;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 13px;
+    }
+
+    .review-form textarea {
+      min-height: 76px;
+      resize: vertical;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.72);
+      backdrop-filter: blur(5px);
+      z-index: 60;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 22px;
+      max-width: 640px;
+      width: 100%;
+      max-height: 88vh;
+      overflow-y: auto;
+      padding: 22px;
+    }
+
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .close-btn {
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .gallery-tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .gallery-tab {
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      padding: 6px 11px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .gallery-tab.active {
+      background: var(--accent);
+      color: #0c0a09;
+      border-color: var(--accent);
+    }
+
+    .gallery-preview {
+      border-radius: 14px;
+      padding: 20px;
+      color: #fff;
+      min-height: 140px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .atmo-stage {
+      position: relative;
+      overflow: hidden;
+      border-radius: 16px;
+      padding: 20px;
+      color: #fff;
+      min-height: 195px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .atmo-pulse {
+      position: absolute;
+      inset: -25%;
+      background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.22), transparent 55%);
+      animation: atmoShift 6s ease-in-out infinite alternate;
+      pointer-events: none;
+    }
+
+    @keyframes atmoShift {
+      0% { transform: translate(-4%, -3%) scale(1); }
+      100% { transform: translate(5%, 4%) scale(1.08); }
+    }
+
+    .atmo-video {
+      width: 100%;
+      max-height: 240px;
+      object-fit: cover;
+      border-radius: 14px;
+      margin-bottom: 10px;
+      background: #09090b;
+    }
+
+    .atmo-progress {
+      width: 100%;
+      height: 6px;
+      background: rgba(255, 255, 255, 0.25);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 10px;
+    }
+
+    .atmo-progress-bar {
+      height: 100%;
+      width: 0%;
+      background: #fff;
+      transition: width 0.25s linear;
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 10px;
+      margin: 12px 0;
+    }
+
+    .info-box {
+      background: var(--surface-2);
+      padding: 10px 12px;
+      border-radius: 12px;
+      font-size: 12.5px;
+    }
+
+    .nearby-box {
+      margin-top: 14px;
+      padding: 12px;
+      border-radius: 14px;
+      border: 1px dashed var(--accent);
+      background: var(--accent-soft);
+      font-size: 13px;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span>𓆩 JIZZAX VIBE 𓆪</span>
+        <span class="qr-pill" id="qrBadge">QR PASS</span>
+      </div>
+
+      <div class="controls-right">
+        <div class="lang-switch" role="group" aria-label="Language switcher">
+          <button class="lang-btn active" data-lang="uz" onclick="setLang('uz')">🇺🇿 UZB</button>
+          <button class="lang-btn" data-lang="en" onclick="setLang('en')">🇬🇧 ENG</button>
+          <button class="lang-btn" data-lang="ru" onclick="setLang('ru')">🇷🇺 RUS</button>
+        </div>
+
+        <button class="saved-btn" id="savedFilterBtn" onclick="toggleSavedMode()">
+          <span>♡</span>
+          <span id="savedLabel">Saqlanganlar</span>
+          <span class="saved-count" id="savedCount">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="hero-badge" id="heroBadge">Jizzax · 4 bo‘lim · 20 ta tanlangan nuqta</div>
+      <h1 id="heroTitle">𓆩 JIZZAX VIBE 𓆪 Go‘zal Jizzaxni biz bilan kashf eting!</h1>
+      <p id="heroSub">
+        Milliy taomlar, qadimiy tarixiy izlar, kam bilinar yashirin nuqtalar va zamonaviy restoran-kafelar — barchasi bitta qulay jurnalda.
+      </p>
+      <div class="hero-actions">
+        <button class="btn-primary" id="heroCta1" onclick="selectCategory('food')">Ovqatlanish</button>
+        <button class="btn-ghost" id="heroCta2" onclick="selectCategory('hidden')">Yashirin Jizzax</button>
+      </div>
+    </section>
+
+    <div class="section-header">
+      <div>
+        <div class="section-kicker" id="catKicker">BO‘LIMLAR</div>
+        <h2 class="section-title" id="catHeading">Qaysi tomonga burilamiz?</h2>
+      </div>
+    </div>
+
+    <div class="cat-tabs" id="catTabs"></div>
+    <div class="mood-bar" id="moodBar"></div>
+
+    <section class="grid" id="placesGrid"></section>
+
+    <div class="section-header">
+      <div>
+        <div class="section-kicker" id="journalKicker">JURNAL</div>
+        <h2 class="section-title" id="journalHeading">Jizzax jurnali</h2>
+      </div>
+    </div>
+    <section class="journal-grid" id="journalGrid"></section>
+
+    <div class="section-header">
+      <div>
+        <div class="section-kicker" id="reviewsKicker">SHARHLAR</div>
+        <h2 class="section-title" id="reviewsHeading">Mehmonlar va jizzaxliklar nima deydi?</h2>
+      </div>
+    </div>
+    <section class="reviews-wrap">
+      <div class="reviews-list" id="reviewsList"></div>
+      <form class="review-form" id="reviewForm" onsubmit="addReview(event)">
+        <h3 style="font-size:16px; font-weight:800;" id="formTitle">Siz ham fikr qoldiring</h3>
+        <input type="text" id="revName" required placeholder="Ismingiz" />
+        <select id="revPlace"></select>
+        <select id="revRating">
+          <option value="5">★★★★★ (5/5)</option>
+          <option value="4">★★★★☆ (4/5)</option>
+        </select>
+        <textarea id="revText" required placeholder="Joy haqida qisqa fikr yoki maslahat yozing..."></textarea>
+        <button type="submit" class="btn-primary" id="revSubmitBtn">Sharhni qo‘shish</button>
+      </form>
+    </section>
+  </main>
+
+  <div class="modal-backdrop" id="modalBackdrop" onclick="closeModalOnBackdrop(event)">
+    <div class="modal" id="modalContent"></div>
+  </div>
+
+  <script>
+    const STORAGE_SAVED = "jizzax_vibe_dark_saved_v1";
+    const STORAGE_REVIEWS = "jizzax_vibe_dark_reviews_v1";
+
+    let currentLang = "uz";
+    let currentCategory = "all";
+    let currentMood = "all";
+    let savedOnly = false;
+
+    let savedIds = JSON.parse(localStorage.getItem(STORAGE_SAVED) || "[]");
+    let customReviews = JSON.parse(localStorage.getItem(STORAGE_REVIEWS) || "[]");
+
+    let atmoTimer = null;
+    let atmoDuration = 8;
+    let atmoElapsed = 0;
+
+    const UI = {
+      uz: {
+        qrBadge: "BITTA QR-KOD",
+        savedLabel: "Saqlanganlar",
+        heroBadge: "Jizzax · 4 bo‘lim · 20 ta tanlangan nuqta",
+        heroTitle: "𓆩 JIZZAX VIBE 𓆪 Go‘zal Jizzaxni biz bilan kashf eting!",
+        heroSub: "Milliy taomlar, qadimiy tarixiy izlar, jizzaxliklar ham kam biladigan yashirin nuqtalar va zamonaviy restoran-kafelar — barchasi bitta qulay sahifada.",
+        heroCta1: "Ovqatlanish",
+        heroCta2: "Yashirin Jizzax",
+        catKicker: "BO‘LIMLAR",
+        catHeading: "Qaysi tomonga burilamiz?",
+        journalKicker: "JURNAL",
+        journalHeading: "Jizzax jurnali",
+        reviewsKicker: "SHARHLAR",
+        reviewsHeading: "Mehmonlar va jizzaxliklar nima deydi?",
+        formTitle: "Siz ham fikr qoldiring",
+        namePlaceholder: "Ismingiz",
+        textPlaceholder: "Joy haqida qisqa fikr yoki maslahat yozing...",
+        submitBtn: "Sharhni qo‘shish",
+        gemLabel: "Kam bilinar jihat:",
+        hoursLabel: "Ish vaqti & Eng yaxshi payt",
+        mapBtn: "Xaritada ochish",
+        copyBtn: "Manzilni nusxalash",
+        copiedText: "Nusxalandi!",
+        detailsBtn: "Batafsil",
+        atmoBtn: "▶ 5–10s Atmosfera",
+        atmoTitle: "5–10 soniyalik jonli atmosfera",
+        atmoReplay: "Qayta ko‘rish",
+        atmoNote: "Haqiqiy video fayl (.mp4) ulansa o‘sha ijro etiladi; hozir jonli muhit va taymer ishlayapti.",
+        nearbyLabel: "Yaqin atrofdagi tavsiya:",
+        galleryShots: ["Asosiy ko‘rinish", "Muhit & detal", "Tavsiya etilgan burchak"],
+        emptySaved: "Hali birorta joy saqlanmagan. Kartochkadagi ♡ tugmasini bosing.",
+        categories: {
+          all: "Barchasi (20)",
+          food: "Ovqatlanish",
+          history: "Tarixiy joylar",
+          hidden: "Yashirin Jizzax",
+          modern: "Zamonaviy restoran va kafelar"
+        },
+        moods: {
+          all: "Barcha kayfiyat",
+          taste: "Mazali taom",
+          story: "Tarixiy iz",
+          quiet: "Sokin & kam odam",
+          evening: "Kechki hordiq"
+        }
+      },
+      en: {
+        qrBadge: "SINGLE QR PASS",
+        savedLabel: "Saved",
+        heroBadge: "Jizzax · 4 Sections · 20 Curated Spots",
+        heroTitle: "𓆩 JIZZAX VIBE 𓆪 Discover Jizzax with us!",
+        heroSub: "Traditional flavors, ancient history, hidden local corners, and modern cafes & restaurants — gathered in one mobile-first journal.",
+        heroCta1: "Food & Dining",
+        heroCta2: "Hidden Jizzax",
+        catKicker: "CATEGORIES",
+        catHeading: "Where should we go next?",
+        journalKicker: "JOURNAL",
+        journalHeading: "Jizzax Journal",
+        reviewsKicker: "REVIEWS",
+        reviewsHeading: "What visitors & locals say",
+        formTitle: "Leave a quick note",
+        namePlaceholder: "Your name",
+        textPlaceholder: "Share a short impression or tip...",
+        submitBtn: "Post review",
+        gemLabel: "Hidden detail:",
+        hoursLabel: "Hours & Best time",
+        mapBtn: "Open in Maps",
+        copyBtn: "Copy location",
+        copiedText: "Copied!",
+        detailsBtn: "Details",
+        atmoBtn: "▶ 5–10s Vibe",
+        atmoTitle: "5–10s live atmosphere clip",
+        atmoReplay: "Replay",
+        atmoNote: "Plays your linked .mp4 clip when added; currently showing animated mood & timer.",
+        nearbyLabel: "Nearby recommendation:",
+        galleryShots: ["Main view", "Atmosphere & detail", "Best angle"],
+        emptySaved: "No saved spots yet. Tap ♡ on any card to keep it here.",
+        categories: {
+          all: "All (20)",
+          food: "Food & Dining",
+          history: "Historical Places",
+          hidden: "Hidden Jizzax",
+          modern: "Modern Cafes & Restaurants"
+        },
+        moods: {
+          all: "All moods",
+          taste: "Local flavors",
+          story: "History trail",
+          quiet: "Quiet & offbeat",
+          evening: "Evening hangouts"
+        }
+      },
+      ru: {
+        qrBadge: "ЕДИНЫЙ QR-ВХОД",
+        savedLabel: "Избранное",
+        heroBadge: "Джизак · 4 раздела · 20 точек",
+        heroTitle: "𓆩 JIZZAX VIBE 𓆪 Откройте Джизак вместе с нами!",
+        heroSub: "Традиционная кухня, исторические памятники, малоизвестные уголки и современные кафе и рестораны — в одном удобном журнале.",
+        heroCta1: "Где поесть",
+        heroCta2: "Скрытый Джизак",
+        catKicker: "РАЗДЕЛЫ",
+        catHeading: "Выберите направление",
+        journalKicker: "ЖУРНАЛ",
+        journalHeading: "Журнал Джизака",
+        reviewsKicker: "ОТЗЫВЫ",
+        reviewsHeading: "Что говорят гости и местные",
+        formTitle: "Оставить отзыв",
+        namePlaceholder: "Ваше имя",
+        textPlaceholder: "Напишите короткий отзыв или совет...",
+        submitBtn: "Добавить отзыв",
+        gemLabel: "Малоизвестная деталь:",
+        hoursLabel: "Время и лучший момент",
+        mapBtn: "Открыть на карте",
+        copyBtn: "Скопировать адрес",
+        copiedText: "Скопировано!",
+        detailsBtn: "Подробнее",
+        atmoBtn: "▶ 5–10с Атмосфера",
+        atmoTitle: "Живая атмосфера (5–10 сек)",
+        atmoReplay: "Повторить",
+        atmoNote: "При подключении видеофайла (.mp4) воспроизведётся ролик; сейчас активен живой фон и таймер.",
+        nearbyLabel: "Рядом рекомендуем:",
+        galleryShots: ["Главный вид", "Атмосфера и детали", "Удачный ракурс"],
+        emptySaved: "Пока нет сохранённых мест. Нажмите ♡ на любой карточке.",
+        categories: {
+          all: "Все (20)",
+          food: "Где поесть",
+          history: "История",
+          hidden: "Скрытый Джизак",
+          modern: "Кафе и рестораны"
+        },
+        moods: {
+          all: "Любое настроение",
+          taste: "Вкус Джизака",
+          story: "Исторический след",
+          quiet: "Тихо и небанально",
+          evening: "Вечерний отдых"
+        }
+      }
+    };
+
+    const PLACES = [
+      { id: "f1", category: "food", mood: "taste", badge: { uz: "★ MASHHUR", en: "★ POPULAR", ru: "★ ПОПУЛЯРНО" }, gradient: "linear-gradient(135deg, #431407, #c2410c)", duration: { uz: "45 daq", en: "45 min", ru: "45 мин" }, address: { uz: "Bog‘don ko‘chasi, 89A, Jizzax", en: "89A Bogdon St, Jizzax", ru: "ул. Богдон, 89А, Джизак" }, hours: { uz: "09:00–22:00 · Eng yaxshi vaqt: 12:00–13:30", en: "09:00–22:00 · Best: 12:00–13:30", ru: "09:00–22:00 · Лучше: 12:00–13:30" }, atmoSec: 8, videoUrl: "", atmoCaption: { uz: "Tandir qizigan, issiq somsa va choy quyilayotgan tushki kayfiyat.", en: "Warm tandir heat, fresh somsa, and tea pouring at midday.", ru: "Жар тандыра, свежая самса и горячий чай в разгар обеда." }, title: { uz: "Jizzax Somsa Markazi", en: "Jizzax Somsa Center", ru: "Центр Джизакской самсы" }, desc: { uz: "Jizzaxning o‘ziga xos qatlama va sersuv tandir somsasi bilan tanilgan eng mashhur nuqtalardan biri.", en: "One of Jizzax’s best-known spots for crisp, juicy tandir somsa.", ru: "Одно из самых известных мест города с сочной тандырной самсой." }, gem: { uz: "Tandir ochilgan ilk daqiqalarda chiqqan somsa eng mayin va issiq bo‘ladi.", en: "The first batch pulled from the tandir is the crispiest and juiciest.", ru: "Самая сочная — первая партия сразу после открытия тандыра." }, tags: { uz: ["Tandir somsa", "Oilaviy", "Tez"], en: ["Tandir somsa", "Family", "Quick"], ru: ["Самса", "Семья", "Быстро"] }, nearbyId: "h3", mapUrl: "https://maps.google.com/?q=Jizzax+Somsa+Markazi+Jizzax" },
+      { id: "f2", category: "food", mood: "taste", badge: { uz: "★ TANDIR", en: "★ TANDIR", ru: "★ ТАНДЫР" }, gradient: "linear-gradient(135deg, #292524, #b45309)", duration: { uz: "40 daq", en: "40 min", ru: "40 мин" }, address: { uz: "Jizzax shahar markazi atrofi", en: "Central Jizzax area", ru: "Район центра Джизака" }, hours: { uz: "08:30–21:30 · Eng yaxshi vaqt: tushlik payti", en: "08:30–21:30 · Best: lunchtime", ru: "08:30–21:30 · Лучше: в обед" }, atmoSec: 7, videoUrl: "", atmoCaption: { uz: "Xamir qatlamlari va ziravorlar ifori taralayotgan an’anaviy lahzalar.", en: "Flaky pastry layers and spice aroma filling the air.", ru: "Слоистое тесто и аромат специй в тёплой атмосфере." }, title: { uz: "Tandir somsa ustaxonalari", en: "Tandir Somsa Workshops", ru: "Тандырные самсаханы" }, desc: { uz: "Xushbo‘y ziravorlar, qo‘y yog‘i va piyoz uyg‘unligida tayyorlanadigan an’anaviy Jizzax somsasi nuqtalari.", en: "Local ovens baking classic Jizzax somsa with aromatic spices and rich filling.", ru: "Местные точки с классической джизакской самсой и ароматными специями." }, gem: { uz: "Ko‘pchilik ko‘k choy bilan buyurtiradi, lekin achchiq ko‘kat va limon bilan ham alohida ta’m beradi.", en: "Most order green tea, though fresh herbs and lemon bring out a sharp contrast.", ru: "Обычно берут с зелёным чаем, но свежая зелень и лимон дают яркий акцент." }, tags: { uz: ["An’anaviy", "Issiq", "Mahalliy"], en: ["Traditional", "Hot", "Local"], ru: ["Традиции", "Горячее", "Местное"] }, nearbyId: "hid2", mapUrl: "https://maps.google.com/?q=Jizzax+somsa" },
+      { id: "f3", category: "food", mood: "quiet", badge: { uz: "★ CHOYXONA", en: "★ TEAHOUSE", ru: "★ ЧАЙХАНА" }, gradient: "linear-gradient(135deg, #1a2e05, #4d7c0f)", duration: { uz: "60 daq", en: "60 min", ru: "60 мин" }, address: { uz: "Jizzax shahri (mahalliy nuqtalar)", en: "Jizzax local spots", ru: "Локальные точки Джизака" }, hours: { uz: "10:00–23:00 · Eng yaxshi vaqt: kun o‘rtasi", en: "10:00–23:00 · Best: midday", ru: "10:00–23:00 · Лучше: днём" }, atmoSec: 10, videoUrl: "", atmoCaption: { uz: "Soyali so‘ri, choynak shaqirlashi va shoshilmasdan kechayotgan suhbat.", en: "Shaded seating, clink of teapot, and unhurried conversation.", ru: "Тень, звук пиалы и неспешный разговор без суеты." }, title: { uz: "Mahalliy choyxonalar", en: "Local Teahouses", ru: "Местные чайханы" }, desc: { uz: "Shoshilmasdan choy ichib, suhbat qurish va milliy taomlardan bahramand bo‘lish uchun sokin muhit.", en: "Relaxed spaces for unhurried tea, conversation, and classic regional dishes.", ru: "Спокойные места для неспешного чая, бесед и традиционных блюд." }, gem: { uz: "Choyxonada shoshilish odat emas — suhbat va choy maromi asosiy qadriyat sanaladi.", en: "Unhurried pacing is part of the experience — rushing is rarely the vibe here.", ru: "Здесь не принято спешить — важен сам ритм беседы и чаепития." }, tags: { uz: ["Choy", "Sokin", "Suhbat"], en: ["Tea", "Calm", "Chat"], ru: ["Чай", "Тихо", "Беседа"] }, nearbyId: "hid1", mapUrl: "https://maps.google.com/?q=Choyxona+Jizzax" },
+      { id: "f4", category: "food", mood: "taste", badge: { uz: "★ MILLIY TAOM", en: "★ CLASSIC", ru: "★ КЛАССИКА" }, gradient: "linear-gradient(135deg, #27150a, #9a3412)", duration: { uz: "50 daq", en: "50 min", ru: "50 мин" }, address: { uz: "Jizzax shahri", en: "Jizzax city", ru: "г. Джизак" }, hours: { uz: "11:00–22:00 · Eng yaxshi vaqt: 12:30–14:30", en: "11:00–22:00 · Best: 12:30–14:30", ru: "11:00–22:00 · Лучше: 12:30–14:30" }, atmoSec: 8, videoUrl: "", atmoCaption: { uz: "To‘yimli tushlik, iliq xizmat va kundalik shahar hayotining jonli sur’ati.", en: "Hearty midday plates and the everyday pulse of local diners.", ru: "Сытный обед и живой ритм повседневного города." }, title: { uz: "Milliy oshxonalar", en: "National Kitchens", ru: "Национальные кухни" }, desc: { uz: "Osh, qozon kabob va uy uslubidagi taomlar tayyorlanadigan, mahalliy aholi tez-tez kiradigan maskanlar.", en: "Everyday kitchens serving pilaf, qozon kabob, and hearty homestyle plates.", ru: "Кухни с пловом, казан-кебабом и сытными домашними блюдами." }, gem: { uz: "Mahalliy aholi gavjum o‘tirgan stollar taomning yangi va mazali ekanidan darak beradi.", en: "Busy tables filled with locals are usually the clearest sign of fresh food.", ru: "Полные столики с местными — лучший показатель свежести блюд." }, tags: { uz: ["Osh", "Qozon kabob", "To‘yimli"], en: ["Pilaf", "Kabob", "Hearty"], ru: ["Плов", "Кабоб", "Сытно"] }, nearbyId: "h4", mapUrl: "https://maps.google.com/?q=Oshxona+Jizzax" },
+      { id: "f5", category: "food", mood: "quiet", badge: { uz: "★ YASHIRIN TA’M", en: "★ LOCAL GEM", ru: "★ СВОИ" }, gradient: "linear-gradient(135deg, #1c1917, #78350f)", duration: { uz: "35 daq", en: "35 min", ru: "35 мин" }, address: { uz: "Jizzax mahallalari", en: "Jizzax neighborhoods", ru: "Махалли Джизака" }, hours: { uz: "09:00–20:00 · Eng yaxshi vaqt: ertalab yoki tushda", en: "09:00–20:00 · Best: morning/noon", ru: "09:00–20:00 · Лучше: утром/днём" }, atmoSec: 6, videoUrl: "", atmoCaption: { uz: "Mahalla ichidagi sokin hovli va faqat yaqinlar biladigan samimiy muhit.", en: "A quiet neighborhood corner with an unhurried, personal mood.", ru: "Спокойный уголок в махалле с тёплой, почти домашней атмосферой." }, title: { uz: "Mahalla ichidagi uy oshxonalari", en: "Neighborhood Home Kitchens", ru: "Домашние точки в махалле" }, desc: { uz: "Yorqin reklamasiz, lekin o‘z doimiy mehmonlariga ega bo‘lgan samimiy va kamtarin ovqatlanish burchaklari.", en: "Unpretentious neighborhood spots known mostly to regulars and word of mouth.", ru: "Неприметные точки в махаллях, о которых знают в основном по сарафанному радио." }, gem: { uz: "Bunday joylarda menyu qisqa, lekin har bir porsiya alohida e’tibor bilan tayyorlanadi.", en: "Menus stay short here, yet every portion gets personal care.", ru: "Меню здесь короткое, зато каждой порции уделяют особое внимание." }, tags: { uz: ["Mahalla", "Kamtarin", "Samimiy"], en: ["Neighborhood", "Low-key", "Warm"], ru: ["Махалля", "Уют", "Свои"] }, nearbyId: "hid2", mapUrl: "https://maps.google.com/?q=Jizzax+Uzbekistan" },
+
+      { id: "h1", category: "history", mood: "story", badge: { uz: "★ ARXEOLOGIYA", en: "★ ARCHAEOLOGY", ru: "★ АРХЕОЛОГИЯ" }, gradient: "linear-gradient(135deg, #1e1b4b, #3730a3)", duration: { uz: "50 daq", en: "50 min", ru: "50 мин" }, address: { uz: "So‘loqli mahallasi sharqi, Jizzax", en: "East of Soloqli, Jizzax", ru: "Восток махалли Солокли, Джизак" }, hours: { uz: "Kunduzi · Eng yaxshi vaqt: ertalab yoki kech tushda", en: "Daylight · Best: early/late afternoon", ru: "Днём · Лучше: утром или к вечеру" }, atmoSec: 8, videoUrl: "", atmoCaption: { uz: "Qadimiy tepalik ustidagi shamol va uzoq o‘tmishdan so‘zlovchi sokin ufq.", en: "Breeze across the ancient mound and a quiet horizon steeped in time.", ru: "Ветер над древним холмом и тихий горизонт с долгой историей." }, title: { uz: "Qizlartepa yodgorligi", en: "Qizlartepa Monument", ru: "Памятник Кызлартепа" }, desc: { uz: "Jizzax avtoshohbekatining shimoli-g‘arbida, So‘loqli mahallasining sharqiy qismida joylashgan qadimiy arxeologik yodgorlik.", en: "Ancient archaeological monument located northwest of Jizzax bus station, in eastern Soloqli.", ru: "Древний археологический памятник северо-западнее автовокзала, в восточной части махалли Солокли." }, gem: { uz: "Tepalik atrofidagi joylashuv qadimgi o‘tish yo‘llari va mudofaa nuqtalari tarixini eslatadi.", en: "Its setting recalls old transit routes and strategic vantage points in the region.", ru: "Расположение холма напоминает о древних путях сообщения и обзорных точках." }, tags: { uz: ["Qadimiy", "Tepalik", "Tarix"], en: ["Ancient", "Hill", "History"], ru: ["Древность", "Холм", "История"] }, nearbyId: "h2", mapUrl: "https://maps.google.com/?q=Qizlartepa+Jizzax" },
+      { id: "h2", category: "history", mood: "story", badge: { uz: "★ QADIMIY IZ", en: "★ HERITAGE", ru: "★ НАСЛЕДИЕ" }, gradient: "linear-gradient(135deg, #0f172a, #0369a1)", duration: { uz: "45 daq", en: "45 min", ru: "45 мин" }, address: { uz: "Qizlartepa yaqini, Jizzax", en: "Near Qizlartepa, Jizzax", ru: "Рядом с Кызлартепа, Джизак" }, hours: { uz: "Kunduzi · Eng yaxshi vaqt: quyosh botishidan oldin", en: "Daylight · Best: before sunset", ru: "Днём · Лучше: перед закатом" }, atmoSec: 8, videoUrl: "", atmoCaption: { uz: "Quyosh botishi oldidan yumshayotgan yorug‘lik va tarixiy manzilgoh sukunati.", en: "Softening pre-sunset light over a quiet archaeological site.", ru: "Мягкий предзакатный свет над спокойным историческим холмом." }, title: { uz: "Qaliyatepa yodgorligi", en: "Qaliyatepa Monument", ru: "Памятник Калиятепа" }, desc: { uz: "Jizzax hududidagi qadimiy manzilgohlar va tarixiy qatlamlar bilan bog‘liq muhim arxeologik ob’ekt.", en: "Important archaeological site tied to early settlements and layers of Jizzax history.", ru: "Важный археологический объект, связанный с ранними поселениями и историей края." }, gem: { uz: "Ochiq maydon va keng ufq tarixiy joyni zamonaviy shahar bilan yonma-yon his qilish imkonini beradi.", en: "Open surroundings let you feel old layers sitting right beside modern city life.", ru: "Открытое пространство позволяет ощутить соседство древности и современного города." }, tags: { uz: ["Arxeologiya", "O‘tmish", "Kuzatuv"], en: ["Archaeology", "Past", "Vantage"], ru: ["Археология", "Прошлое", "Вид"] }, nearbyId: "h1", mapUrl: "https://maps.google.com/?q=Qaliyatepa+Jizzax" },
+      { id: "h3", category: "history", mood: "story", badge: { uz: "★ ME’MORIY MEROS", en: "★ LANDMARK", ru: "★ ПАМЯТНИК" }, gradient: "linear-gradient(135deg, #042f2e, #0f766e)", duration: { uz: "40 daq", en: "40 min", ru: "40 мин" }, address: { uz: "Jizzax shahri", en: "Jizzax city", ru: "г. Джизак" }, hours: { uz: "Kun davomida · Eng yaxshi vaqt: ertalab", en: "All day · Best: morning", ru: "В течение дня · Лучше: утром" }, atmoSec: 7, videoUrl: "", atmoCaption: { uz: "Ertalabki yorug‘likda sokin ko‘rinadigan me’moriy chiziqlar va xotirjam muhit.", en: "Calm architectural lines and quiet morning light in the city.", ru: "Спокойные линии архитектуры и тихий утренний свет." }, title: { uz: "Xo‘ja Nuriddin Hoji masjidi", en: "Khoja Nuriddin Hoji Mosque", ru: "Мечеть Ходжа Нуриддин Ходжи" }, desc: { uz: "Shaharning madaniy va diniy-tarixiy xotirasida o‘rin tutgan qadimiy me’moriy manzillardan biri.", en: "One of the historic architectural landmarks in Jizzax’s cultural memory.", ru: "Один из исторических архитектурных ориентиров в культурной памяти города." }, gem: { uz: "Sokin hovli va an’anaviy shakllar shahar markazidagi shovqindan keyin xotirjamlik bag‘ishlaydi.", en: "A calm courtyard mood offers quiet contrast right inside the city.", ru: "Спокойная атмосфера дарит тишину прямо в черте города." }, tags: { uz: ["Me’morchilik", "Tarix", "Sokin"], en: ["Architecture", "History", "Calm"], ru: ["Архитектура", "История", "Тишина"] }, nearbyId: "f1", mapUrl: "https://maps.google.com/?q=Xoja+Nuriddin+Jizzax" },
+      { id: "h4", category: "history", mood: "story", badge: { uz: "★ SHAHAR MARKAZI", en: "★ CITY SPOT", ru: "★ В ГОРОДЕ" }, gradient: "linear-gradient(135deg, #18181b, #3f3f46)", duration: { uz: "35 daq", en: "35 min", ru: "35 мин" }, address: { uz: "Jizzax shahar markazi", en: "Central Jizzax", ru: "Центр Джизака" }, hours: { uz: "Kun davomida · Eng yaxshi vaqt: kunduzi", en: "All day · Best: daytime", ru: "В течение дня · Лучше: днём" }, atmoSec: 6, videoUrl: "", atmoCaption: { uz: "Shahar markazidagi piyoda sayrga qulay qo‘shiladigan tarixiy nuqta.", en: "An easy historical pause right along a central city walk.", ru: "Удобная историческая пауза во время прогулки по центру." }, title: { uz: "Qaliya masjidi", en: "Qaliya Mosque", ru: "Мечеть Калия" }, desc: { uz: "Jizzax shahrining o‘tmishi va mahalliy me’moriy an’analari bilan bog‘liq taniqli maskan.", en: "A notable spot connected to Jizzax’s past and local building traditions.", ru: "Заметное место, связанное с прошлым Джизака и местными традициями." }, gem: { uz: "Shahar markazidagi boshqa manzillar bilan birgalikda qisqa piyoda yo‘nalishga oson qo‘shiladi.", en: "Easy to pair into a short walking loop with nearby central spots.", ru: "Легко встраивается в короткий пеший маршрут по центру города." }, tags: { uz: ["Markaz", "Tarixiy iz", "Piyoda"], en: ["Center", "Historic", "Walk"], ru: ["Центр", "История", "Пешком"] }, nearbyId: "f4", mapUrl: "https://maps.google.com/?q=Qaliya+masjidi+Jizzax" },
+      { id: "h5", category: "history", mood: "story", badge: { uz: "★ AFSANAVIY DARA", en: "★ ICONIC PASS", ru: "★ ЛЕГЕНДА" }, gradient: "linear-gradient(135deg, #450a0a, #991b1b)", duration: { uz: "90 daq", en: "90 min", ru: "90 мин" }, address: { uz: "Jilonutti darasi, Jizzax viloyati", en: "Jilonutti Gorge, Jizzax Region", ru: "Ущелье Илан-Утти, Джизакская обл." }, hours: { uz: "Kunduzi · Eng yaxshi vaqt: bahor va kuz", en: "Daylight · Best: spring & autumn", ru: "Днём · Лучше: весна и осень" }, atmoSec: 10, videoUrl: "", atmoCaption: { uz: "Baland qoyalar orasidan esayotgan shamol va qadimiy yo‘lning haybatli muhiti.", en: "Wind through steep rock walls and the dramatic scale of an old pass.", ru: "Ветер между скал и масштаб старинного прохода." }, title: { uz: "Amir Temur darvozalari (Jilonutti)", en: "Gates of Amir Timur (Jilonutti)", ru: "Ворота Амира Темура (Иланутти)" }, desc: { uz: "Qoyalar orasidan o‘tuvchi tor tarixiy dara — qadimdan karvonlar va yurishlar yo‘li sifatida mashhur.", en: "A narrow historic rock pass famous for centuries of caravans and campaigns.", ru: "Узкий исторический проход между скалами, известный с давних времён." }, gem: { uz: "Qoyatoshlardagi tarixiy bitiklar va dara torligi tabiat bilan tarixni bir nuqtada uchrashtiradi.", en: "Rock inscriptions and the tight gorge bring geology and history face to face.", ru: "Наскальные надписи и теснина соединяют природу и историю в одной точке." }, tags: { uz: ["Dara", "Qoyatosh", "Tarix"], en: ["Gorge", "Rocks", "History"], ru: ["Ущелье", "Скалы", "История"] }, nearbyId: "hid4", mapUrl: "https://maps.google.com/?q=Amir+Temur+darvozasi+Jizzax" },
+
+      { id: "hid1", category: "hidden", mood: "quiet", badge: { uz: "★ YASHIRIN JIZZAX", en: "★ HIDDEN SPOT", ru: "★ СКРЫТОЕ" }, gradient: "linear-gradient(135deg, #082f49, #0e7490)", duration: { uz: "45 daq", en: "45 min", ru: "45 мин" }, address: { uz: "Sangzor daryosi bo‘yi, Jizzax", en: "Along Sangzor River, Jizzax", ru: "Вдоль реки Санзар, Джизак" }, hours: { uz: "Kunduzi / Kechga yaqin · Eng yaxshi vaqt: salqin payt", en: "Day/Late afternoon · Best: cool hours", ru: "Днём/К вечеру · Лучше: в прохладу" }, atmoSec: 9, videoUrl: "", atmoCaption: { uz: "Daryo oqimi, yashil barglar soyasi va shahar ichidagi sokin nafas.", en: "River current, dappled shade, and a calm pocket inside the city.", ru: "Течение реки, тень листвы и тихий уголок внутри города." }, title: { uz: "Sangzor daryosi bo‘yidagi sokin qirg‘oqlar", en: "Quiet Banks of Sangzor River", ru: "Тихие берега реки Санзар" }, desc: { uz: "Ko‘prikdan hamma o‘tadi, lekin daryo bo‘yidagi nisbatan tinch va daraxtli burchaklar boshqacha kayfiyat beradi.", en: "Everyone crosses the bridges, but quieter tree-lined stretches along the river feel different.", ru: "По мостам проезжают все, но тихие участки у берега дарят совсем другое настроение." }, gem: { uz: "Shahar markaziga yaqin bo‘lsa-da, suv va barglar shovqini shovqinli ko‘chani unuttiradi.", en: "Minutes from town, the sound of water and leaves softens city noise.", ru: "Рядом с городом шум воды и листвы быстро приглушает городской ритм." }, tags: { uz: ["Daryo", "Sokin", "Kam bilinar"], en: ["River", "Quiet", "Offbeat"], ru: ["Река", "Тихо", "Неочевидно"] }, nearbyId: "f3", mapUrl: "https://maps.google.com/?q=Sangzor+daryosi+Jizzax" },
+      { id: "hid2", category: "hidden", mood: "quiet", badge: { uz: "★ YASHIRIN JIZZAX", en: "★ HIDDEN SPOT", ru: "★ СКРЫТОЕ" }, gradient: "linear-gradient(135deg, #292524, #57534e)", duration: { uz: "40 daq", en: "40 min", ru: "40 мин" }, address: { uz: "Eski shahar ko‘chalari, Jizzax", en: "Old quarter streets, Jizzax", ru: "Улочки старой части, Джизак" }, hours: { uz: "Kunduzi · Eng yaxshi vaqt: ertalab yoki tushdan keyin", en: "Daytime · Best: morning/afternoon", ru: "Днём · Лучше: утром или после обеда" }, atmoSec: 7, videoUrl: "", atmoCaption: { uz: "Tor ko‘cha, soya-salqin devorlar va kundalik mahalla hayotining tinch oqimi.", en: "Narrow lane, shaded walls, and the quiet pace of neighborhood life.", ru: "Узкий проход, тень стен и спокойный ритм махалли." }, title: { uz: "Eski shahar mahallalari va tor ko‘chalar", en: "Old Quarter Alleys & Lanes", ru: "Улочки старых махаллей" }, desc: { uz: "Zamonaviy binolar ortidagi kundalik hayot ritmi, eski darvozalar va sokin o‘tish yo‘llari.", en: "Everyday rhythm, old gates, and quiet lanes tucked behind modern avenues.", ru: "Живой ритм, старые ворота и тихие проходы за современными улицами." }, gem: { uz: "Bu yerda shoshilmasdan piyoda yurish Jizzaxning eng samimiy kundalik manzarasini ko‘rsatadi.", en: "A slow walk here reveals the most candid daily texture of the city.", ru: "Неспешная прогулка здесь открывает самый живой повседневный облик города." }, tags: { uz: ["Mahalla", "Ko‘cha", "Atmosfera"], en: ["Lanes", "Authentic", "Mood"], ru: ["Улочки", "Атмосфера", "Детали"] }, nearbyId: "f2", mapUrl: "https://maps.google.com/?q=Jizzax+Old+Town" },
+      { id: "hid3", category: "hidden", mood: "evening", badge: { uz: "★ MANZARA", en: "★ VIEWPOINT", ru: "★ ВИД" }, gradient: "linear-gradient(135deg, #4c0519, #be123c)", duration: { uz: "35 daq", en: "35 min", ru: "35 мин" }, address: { uz: "Jizzax baland nuqtalari", en: "Elevated spots around Jizzax", ru: "Возвышенности вокруг Джизака" }, hours: { uz: "Kechqurun · Eng yaxshi vaqt: quyosh botishi payti", en: "Evening · Best: sunset", ru: "Вечером · Лучше: на закате" }, atmoSec: 9, videoUrl: "", atmoCaption: { uz: "Osmon qizg‘ish-tillarangga kirib, shahar chiroqlari birin-ketin yonayotgan payt.", en: "Golden-rose dusk as city lights start glowing one by one.", ru: "Тёплые сумерки, когда городские огни зажигаются один за другим." }, title: { uz: "Quyosh botishi va kechki shahar manzarasi", en: "Sunset & Evening City View", ru: "Закат и вечерний вид на город" }, desc: { uz: "Osmon rangi o‘zgarib, shahar chiroqlari yona boshlagan paytda Jizzaxni boshqa rakursdan ko‘rish nuqtalari.", en: "Spots to catch Jizzax from a wider angle as dusk settles and lights turn on.", ru: "Точки для взгляда на Джизак в сумерках, когда зажигаются огни." }, gem: { uz: "Quyosh botishidan 20–25 daqiqa oldin kelinsa, osmon ranglari eng boy ko‘rinadi.", en: "Arriving 20–25 minutes before sunset gives the richest sky tones.", ru: "Приходите за 20–25 минут до заката — цвета неба в этот момент самые яркие." }, tags: { uz: ["Quyosh botishi", "Kechki", "Manzara"], en: ["Sunset", "Evening", "View"], ru: ["Закат", "Вечер", "Панорама"] }, nearbyId: "m5", mapUrl: "https://maps.google.com/?q=Jizzax+sunset+view" },
+      { id: "hid4", category: "hidden", mood: "quiet", badge: { uz: "★ TABIAT", en: "★ NATURE", ru: "★ ПРИРОДА" }, gradient: "linear-gradient(135deg, #052e16, #15803d)", duration: { uz: "60 daq", en: "60 min", ru: "60 мин" }, address: { uz: "Jizzax atrofidagi tabiiy burchaklar", en: "Nature pockets near Jizzax", ru: "Природные уголки рядом с Джизаком" }, hours: { uz: "Kunduzi · Eng yaxshi vaqt: ertalab", en: "Daytime · Best: morning", ru: "Днём · Лучше: утром" }, atmoSec: 8, videoUrl: "", atmoCaption: { uz: "Toza havo, keng tabiat manzarasi va fikrni tiniqlashtiradigan sokinlik.", en: "Crisp air, wide natural views, and quiet space to clear your head.", ru: "Свежий воздух, простор и тишина для перезагрузки." }, title: { uz: "Buloq va sokin tabiat burchaklari", en: "Spring & Quiet Nature Corners", ru: "Родники и тихие уголки природы" }, desc: { uz: "Shahar shovqinidan uzoqlashib, toza havo va tabiatning sokin muhitida nafas rostlash joylari.", en: "Peaceful natural spots away from traffic for fresh air and quiet reset.", ru: "Спокойные природные места вдали от суеты для свежего воздуха и перезагрузки." }, gem: { uz: "Ertalabki soatlarda havo eng tiniq va atrof eng tinch bo‘ladi.", en: "Morning hours bring the clearest air and quietest surroundings.", ru: "Утром здесь самый чистый воздух и максимальная тишина." }, tags: { uz: ["Tabiat", "Havo", "Hordiq"], en: ["Nature", "Fresh air", "Reset"], ru: ["Природа", "Воздух", "Отдых"] }, nearbyId: "h5", mapUrl: "https://maps.google.com/?q=Jizzax+nature" },
+      { id: "hid5", category: "hidden", mood: "quiet", badge: { uz: "★ KASHFIYOT", en: "★ DISCOVERY", ru: "★ НАХОДКА" }, gradient: "linear-gradient(135deg, #3b0764, #7e22ce)", duration: { uz: "30 daq", en: "30 min", ru: "30 мин" }, address: { uz: "Jizzax shahri", en: "Jizzax city", ru: "г. Джизак" }, hours: { uz: "Har kuni · Eng yaxshi vaqt: shoshilmay sayr payti", en: "Daily · Best: unhurried walk", ru: "Ежедневно · Лучше: на прогулке" }, atmoSec: 6, videoUrl: "", atmoCaption: { uz: "Yo‘l-yo‘lakay ko‘zga tashlanadigan kichik detal va kutilmagan kayfiyat.", en: "A small detail spotted mid-walk that gives the route its own spark.", ru: "Небольшая деталь по пути, которая добавляет маршруту живости." }, title: { uz: "Kuzatuvchan mehmon topadigan burchaklar", en: "Corners for Curious Explorers", ru: "Уголки для внимательных" }, desc: { uz: "Xaritada bir qarashda ko‘zga tashlanmaydigan, lekin yo‘l-yo‘lakay qiziqarli taassurot beradigan nuqtalar.", en: "Unobvious details and small stops that reward an attentive eye along the way.", ru: "Неочевидные точки и детали по пути, которые замечаешь при внимательной прогулке." }, gem: { uz: "Eng yaxshi kashfiyotlar ko‘pincha ikki asosiy manzil orasidagi yo‘lda uchraydi.", en: "Some of the best finds happen right between two main stops.", ru: "Часто самые интересные находки ждут прямо по пути между двумя точками." }, tags: { uz: ["Kashfiyot", "Detal", "Sayr"], en: ["Discovery", "Detail", "Stroll"], ru: ["Находка", "Деталь", "Прогулка"] }, nearbyId: "m3", mapUrl: "https://maps.google.com/?q=Jizzax" },
+
+      { id: "m1", category: "modern", mood: "evening", badge: { uz: "★ RESTORAN", en: "★ RESTAURANT", ru: "★ РЕСТОРАН" }, gradient: "linear-gradient(135deg, #1c1917, #9a3412)", duration: { uz: "75 daq", en: "75 min", ru: "75 мин" }, address: { uz: "Imomov ko‘chasi, Jizzax", en: "Imomov St, Jizzax", ru: "ул. Имомова, Джизак" }, hours: { uz: "09:00–23:00 · Eng yaxshi vaqt: kechki ovqat", en: "09:00–23:00 · Best: dinner", ru: "09:00–23:00 · Лучше: на ужин" }, atmoSec: 8, videoUrl: "", atmoCaption: { uz: "Iliq chiroqlar, tartibli stollar va sokin kechki uchrashuv kayfiyati.", en: "Warm lighting, set tables, and a relaxed evening mood.", ru: "Тёплый свет, сервировка и спокойный вечерний настрой." }, title: { uz: "Grand Royal Hotel restorani va kafe-bari", en: "Grand Royal Hotel Restaurant & Cafe-Bar", ru: "Ресторан и кафе-бар Grand Royal Hotel" }, desc: { uz: "Imomov ko‘chasida joylashgan zamonaviy restoran va kafe-bar — qulay muhit, xizmat va kechki uchrashuvlar uchun mos.", en: "Modern restaurant and cafe-bar on Imomov Street suited for relaxed meals and meetups.", ru: "Современный ресторан и кафе-бар на ул. Имомова для комфортных встреч и ужинов." }, gem: { uz: "Ham kunduzgi uchrashuv, ham kechki dam olish uchun qulay formatni birlashtiradi.", en: "Works smoothly both for daytime catch-ups and unhurried evening tables.", ru: "Подходит как для дневных встреч, так и для спокойного вечера." }, tags: { uz: ["Restoran", "Kafe-bar", "Zamonaviy"], en: ["Restaurant", "Cafe-bar", "Modern"], ru: ["Ресторан", "Кафе-бар", "Современное"] }, nearbyId: "m3", mapUrl: "https://maps.google.com/?q=Grand+Royal+Hotel+Jizzax" },
+      { id: "m2", category: "modern", mood: "evening", badge: { uz: "★ OILAVIY", en: "★ FAMILY", ru: "★ СЕМЕЙНОЕ" }, gradient: "linear-gradient(135deg, #0f172a, #115e59)", duration: { uz: "70 daq", en: "70 min", ru: "70 мин" }, address: { uz: "Jizzax shahri", en: "Jizzax city", ru: "г. Джизак" }, hours: { uz: "10:00–23:00 · Eng yaxshi vaqt: oilaviy kechki payt", en: "10:00–23:00 · Best: family evening", ru: "10:00–23:00 · Лучше: вечером" }, atmoSec: 7, videoUrl: "", atmoCaption: { uz: "Keng zal, oilaviy davra va kechki suhbatlar uchun qulay muhit.", en: "Spacious seating and an easygoing mood for family gatherings.", ru: "Просторный зал и комфортная обстановка для семейного вечера." }, title: { uz: "Zamonaviy oilaviy restoranlar", en: "Modern Family Restaurants", ru: "Современные семейные рестораны" }, desc: { uz: "Keng zal, xilma-xil menyu va oilaviy davralar uchun qulay sharoitga ega zamonaviy restoranlar.", en: "Spacious modern dining rooms with varied menus suited for family gatherings.", ru: "Просторные современные залы с разнообразным меню для семейных встреч." }, gem: { uz: "Katta guruh yoki oila bilan birga o‘tirish uchun stol tanlash oson bo‘ladi.", en: "Easy seating options if you are dining with family or a larger group.", ru: "Удобно разместиться семьёй или компанией." }, tags: { uz: ["Oilaviy", "Keng zal", "Menyu"], en: ["Family", "Spacious", "Menu"], ru: ["Семья", "Просторно", "Меню"] }, nearbyId: "f1", mapUrl: "https://maps.google.com/?q=Restaurant+Jizzax" },
+      { id: "m3", category: "modern", mood: "evening", badge: { uz: "★ QAHAXONA", en: "★ COFFEE & DESSERT", ru: "★ КОФЕ И ДЕСЕРТЫ" }, gradient: "linear-gradient(135deg, #27150a, #b45309)", duration: { uz: "45 daq", en: "45 min", ru: "45 мин" }, address: { uz: "Jizzax shahri", en: "Jizzax city", ru: "г. Джизак" }, hours: { uz: "09:00–23:00 · Eng yaxshi vaqt: tushdan keyin / kechqurun", en: "09:00–23:00 · Best: afternoon/evening", ru: "09:00–23:00 · Лучше: днём/вечером" }, atmoSec: 8, videoUrl: "", atmoCaption: { uz: "Yangi damlangan qahva, desert va shoshilmasdan dam olish lahzasi.", en: "Freshly brewed coffee, sweets, and a slow afternoon or evening pause.", ru: "Свежий кофе, десерты и спокойная пауза среди дня или вечером." }, title: { uz: "Kechki qahvaxona va desert nuqtalari", en: "Evening Coffee & Dessert Spots", ru: "Кофейни и десертные точки" }, desc: { uz: "Qahva, choy, shirinlik va yengil suhbat uchun shinam zamonaviy qahvaxonalar.", en: "Cozy modern spots for coffee, tea, sweets, and relaxed conversation.", ru: "Уютные современные места для кофе, чая, десертов и неспешного общения." }, gem: { uz: "Piyoda sayrdan keyin 30–40 daqiqa dam olish va telefonni quvvatlash uchun juda qulay.", en: "Great pause after walking to rest your feet and recharge.", ru: "Отличная пауза после прогулки, чтобы передохнуть и набраться сил." }, tags: { uz: ["Qahva", "Desert", "Shinam"], en: ["Coffee", "Dessert", "Cozy"], ru: ["Кофе", "Десерты", "Уютно"] }, nearbyId: "m1", mapUrl: "https://maps.google.com/?q=Cafe+Jizzax" },
+      { id: "m4", category: "modern", mood: "taste", badge: { uz: "★ TEZKOR", en: "★ CASUAL", ru: "★ БЫСТРО" }, gradient: "linear-gradient(135deg, #450a0a, #ea580c)", duration: { uz: "30 daq", en: "30 min", ru: "30 мин" }, address: { uz: "Jizzax shahri", en: "Jizzax city", ru: "г. Джизак" }, hours: { uz: "10:00–23:30 · Eng yaxshi vaqt: har qanday payt", en: "10:00–23:30 · Best: anytime", ru: "10:00–23:30 · Лучше: в любое время" }, atmoSec: 6, videoUrl: "", atmoCaption: { uz: "Tez tamaddi, harakatdagi kayfiyat va do‘stona kundalik muhit.", en: "Quick bites, moving energy, and an easy hangout feel.", ru: "Быстрый перекус, живое движение и непринуждённая атмосфера." }, title: { uz: "Tezkor va yoshlarbop kafelar", en: "Casual & Youth Cafes", ru: "Молодёжные и быстрые кафе" }, desc: { uz: "Tez va qulay tamaddi, do‘stona muhit va zamonaviy ritmni yoqtiradiganlar uchun nuqtalar.", en: "Quick bites, upbeat energy, and casual spots for friends on the move.", ru: "Быстрый перекус, живая атмосфера и формат для встреч с друзьями." }, gem: { uz: "Vaqt tig‘iz bo‘lganda ham tez xizmat bilan qulay to‘xtash imkonini beradi.", en: "Handy when you want a quick stop without a long sit-down.", ru: "Удобный вариант, когда нужно перекусить без долгих ожиданий." }, tags: { uz: ["Tez", "Do‘stona", "Kafe"], en: ["Quick", "Casual", "Cafe"], ru: ["Быстро", "Друзья", "Кафе"] }, nearbyId: "m3", mapUrl: "https://maps.google.com/?q=Fast+food+Jizzax" },
+      { id: "m5", category: "modern", mood: "evening", badge: { uz: "★ KECHKI HORDIQ", en: "★ EVENING VIBE", ru: "★ ВЕЧЕРНИЙ ВАЙБ" }, gradient: "linear-gradient(135deg, #1e1b4b, #9d174d)", duration: { uz: "60 daq", en: "60 min", ru: "60 мин" }, address: { uz: "Jizzax shahri", en: "Jizzax city", ru: "г. Джизак" }, hours: { uz: "16:00–23:30 · Eng yaxshi vaqt: kechqurun", en: "16:00–23:30 · Best: evening", ru: "16:00–23:30 · Лучше: вечером" }, atmoSec: 9, videoUrl: "", atmoCaption: { uz: "Kechki sayrdan keyingi yumshoq yorug‘lik va kunni yakunlash kayfiyati.", en: "Soft evening glow and a calm wind-down after a day out.", ru: "Мягкий вечерний свет и спокойное завершение дня." }, title: { uz: "Kechki sayr yakunidagi shinam maskanlar", en: "Evening Wind-Down Spots", ru: "Места для завершения вечера" }, desc: { uz: "Kechki sayrdan so‘ng kunni chiroyli yakunlash uchun yorug‘lik va sokin kayfiyatga boy maskanlar.", en: "Warm-lit spots to wrap up an evening walk with a calm mood.", ru: "Тёплые места с приятным светом, чтобы красиво завершить вечер." }, gem: { uz: "Kechki payt tanlangan bitta yaxshi joy butun kun taassurotini yaxlit qiladi.", en: "One good evening stop ties the whole day’s exploration together.", ru: "Один удачный вечерний пункт собирает впечатления всего дня воедино." }, tags: { uz: ["Kechki", "Kayfiyat", "Hordiq"], en: ["Evening", "Vibe", "Chill"], ru: ["Вечер", "Вайб", "Отдых"] }, nearbyId: "hid3", mapUrl: "https://maps.google.com/?q=Jizzax+evening+cafe" }
+    ];
+
+    const JOURNAL = [
+      { artBg: "linear-gradient(135deg, #431407, #ea580c)", artLabel: "TAOM & AN’ANA", cat: { uz: "GASTRONOMIYA", en: "GASTRONOMY", ru: "ГАСТРОНОМИЯ" }, title: { uz: "Jizzax somsasi qanday paytda eng mazali bo‘ladi?", en: "When Jizzax somsa tastes at its best", ru: "Когда джизакская самса особенно вкусна" }, text: { uz: "Tandir qizigan va issiq porsiyalar yangi uzilgan paytda borish eng yaxshi taassurot beradi.", en: "Timing your visit with fresh batches coming out of the tandir makes all the difference.", ru: "Лучшие впечатления — когда попадаешь на свежую партию прямо из тандыра." } },
+      { artBg: "linear-gradient(135deg, #1e1b4b, #4f46e5)", artLabel: "TARIXIY IZ", cat: { uz: "QO‘LLANMA", en: "GUIDE", ru: "ГИД" }, title: { uz: "Tarixiy joylarni shoshilmay ko‘rish tartibi", en: "How to pace historical stops without rush", ru: "Как смотреть исторические места без спешки" }, text: { uz: "Bir kunda hamma joyga emas, 2–3 ta manzilni tanlab, ularning muhiti va tarixiga vaqt ajrating.", en: "Pick two or three spots a day and give yourself room to notice details rather than rushing.", ru: "Выберите 2–3 точки на день и уделите время деталям, а не гонке за списком." } },
+      { artBg: "linear-gradient(135deg, #042f2e, #0d9488)", artLabel: "YASHIRIN JIZZAX", cat: { uz: "KASHFIYOT", en: "DISCOVERY", ru: "НАХОДКА" }, title: { uz: "Asosiy yo‘ldan bir qadam chetga chiqish", en: "Stepping one block off the main road", ru: "Шаг в сторону от главной дороги" }, text: { uz: "Eng qiziqarli kashfiyotlar ko‘pincha katta yo‘ldan bir oz ichkarida yoki sokin soatlarda uchraydi.", en: "Memorable moments often hide a turn away from the main street or in quieter hours.", ru: "Яркие впечатления часто ждут в стороне от главной улицы или в тихий час." } },
+      { artBg: "linear-gradient(135deg, #4c0519, #db2777)", artLabel: "MAVSUM & VAQT", cat: { uz: "MAVSUM", en: "SEASON", ru: "СЕЗОН" }, title: { uz: "Kun davomida marshrutni to‘g‘ri bo‘lish", en: "Balancing your route from morning to night", ru: "Как распределить маршрут с утра до вечера" }, text: { uz: "Kunduzi tarix va tabiat, tushda milliy taom, kechqurun esa kafe yoki manzarali nuqta — eng qulay tartib.", en: "History and nature by day, local food at lunch, and cafes or views by evening.", ru: "Днём — история и природа, в обед — кухня, вечером — кафе или вид на город." } }
+    ];
+
+    const DEFAULT_REVIEWS = [
+      { id: "r1", name: "Madina K.", placeId: "f1", rating: 5, text: { uz: "Tushlikka kirdik — somsa juda mazali chiqdi, xarita orqali topish ham oson bo‘ldi.", en: "Stopped for lunch — hot somsa was super tasty and easy to find via the map.", ru: "Зашли на обед — самса отличная, по карте нашли без проблем." } },
+      { id: "r2", name: "Timur S.", placeId: "hid1", rating: 5, text: { uz: "Sangzor bo‘yidagi sokin nuqta haqiqiy kashfiyot bo‘ldi, shahar ichida shunchalik tinch burchak borligini bilmasdik.", en: "The quiet spot by Sangzor was a real surprise — so calm right next to town.", ru: "Тихий уголок у Санзара стал настоящим открытием — так спокойно рядом с городом." } },
+      { id: "r3", name: "Elena V.", placeId: "m1", rating: 5, text: { uz: "Kechqurun do‘stlar bilan o‘tirish uchun juda qulay va shinam joy.", en: "Comfortable and welcoming spot for catching up with friends in the evening.", ru: "Уютное место, чтобы спокойно посидеть с друзьями вечером." } }
+    ];
+
+    function setLang(lang) {
+      currentLang = lang;
+      document.documentElement.lang = lang;
+      document.querySelectorAll(".lang-btn").forEach(btn => btn.classList.toggle("active", btn.dataset.lang === lang));
+      applyTranslations();
+      renderAll();
+    }
+
+    function applyTranslations() {
+      const t = UI[currentLang];
+      document.getElementById("qrBadge").textContent = t.qrBadge;
+      document.getElementById("savedLabel").textContent = t.savedLabel;
+      document.getElementById("heroBadge").textContent = t.heroBadge;
+      document.getElementById("heroTitle").textContent = t.heroTitle;
+      document.getElementById("heroSub").textContent = t.heroSub;
+      document.getElementById("heroCta1").textContent = t.heroCta1;
+      document.getElementById("heroCta2").textContent = t.heroCta2;
+      document.getElementById("catKicker").textContent = t.catKicker;
+      document.getElementById("catHeading").textContent = t.catHeading;
+      document.getElementById("journalKicker").textContent = t.journalKicker;
+      document.getElementById("journalHeading").textContent = t.journalHeading;
+      document.getElementById("reviewsKicker").textContent = t.reviewsKicker;
+      document.getElementById("reviewsHeading").textContent = t.reviewsHeading;
+      document.getElementById("formTitle").textContent = t.formTitle;
+      document.getElementById("revName").placeholder = t.namePlaceholder;
+      document.getElementById("revText").placeholder = t.textPlaceholder;
+      document.getElementById("revSubmitBtn").textContent = t.submitBtn;
+    }
+
+    function selectCategory(cat) {
+      currentCategory = cat;
+      savedOnly = false;
+      document.getElementById("savedFilterBtn").classList.remove("active");
+      renderTabs();
+      renderPlaces();
+      document.getElementById("catTabs").scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+
+    function selectMood(mood) {
+      currentMood = mood;
+      renderMoods();
+      renderPlaces();
+    }
+
+    function toggleSavedMode() {
+      savedOnly = !savedOnly;
+      document.getElementById("savedFilterBtn").classList.toggle("active", savedOnly);
+      renderPlaces();
+    }
+
+    function toggleSave(id, event) {
+      if (event) event.stopPropagation();
+      savedIds = savedIds.includes(id) ? savedIds.filter(x => x !== id) : [...savedIds, id];
+      localStorage.setItem(STORAGE_SAVED, JSON.stringify(savedIds));
+      updateSavedCount();
+      renderPlaces();
+    }
+
+    function updateSavedCount() {
+      document.getElementById("savedCount").textContent = savedIds.length;
+    }
+
+    function renderTabs() {
+      const t = UI[currentLang];
+      const order = ["all", "food", "history", "hidden", "modern"];
+      document.getElementById("catTabs").innerHTML = order.map(key => `
+        <button class="cat-tab ${currentCategory === key && !savedOnly ? "active" : ""}" onclick="selectCategory('${key}')">
+          ${t.categories[key]}
+        </button>
+      `).join("");
+    }
+
+    function renderMoods() {
+      const t = UI[currentLang];
+      const order = ["all", "taste", "story", "quiet", "evening"];
+      document.getElementById("moodBar").innerHTML = order.map(key => `
+        <button class="mood-chip ${currentMood === key ? "active" : ""}" onclick="selectMood('${key}')">
+          ${t.moods[key]}
+        </button>
+      `).join("");
+    }
+
+    function renderPlaces() {
+      const t = UI[currentLang];
+      const grid = document.getElementById("placesGrid");
+      const filtered = PLACES.filter(p => {
+        if (savedOnly && !savedIds.includes(p.id)) return false;
+        if (!savedOnly && currentCategory !== "all" && p.category !== currentCategory) return false;
+        if (currentMood !== "all" && p.mood !== currentMood) return false;
+        return true;
+      });
+
+      if (!filtered.length) {
+        grid.innerHTML = `<div class="review-card" style="grid-column: 1 / -1;">${t.emptySaved}</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(p => {
+        const isSaved = savedIds.includes(p.id);
+        return `
+          <article class="card">
+            <div class="card-visual" style="background: ${p.gradient};">
+              <div class="card-top-row">
+                <span class="badge-tag">${p.badge[currentLang]}</span>
+                <button class="heart-btn ${isSaved ? "saved" : ""}" onclick="toggleSave('${p.id}', event)" aria-label="Save">
+                  ${isSaved ? "♥" : "♡"}
+                </button>
+              </div>
+              <div class="visual-bottom-row">
+                <div class="gallery-strip">
+                  ${t.galleryShots.map(s => `<span class="gallery-pill">${s}</span>`).join("")}
+                </div>
+                <button class="reel-chip-btn" onclick="openAtmosphereModal('${p.id}')">${t.atmoBtn}</button>
+              </div>
+            </div>
+            <div class="card-body">
+              <div class="card-meta">
+                <span>⏱ ${p.duration[currentLang]}</span>
+                <span>📍 ${p.address[currentLang]}</span>
+              </div>
+              <h3 class="card-title">${p.title[currentLang]}</h3>
+              <p class="card-desc">${p.desc[currentLang]}</p>
+              <div class="gem-box">
+                <span class="gem-label">${t.gemLabel}</span>
+                <span>${p.gem[currentLang]}</span>
+              </div>
+              <div class="tags-row">
+                ${p.tags[currentLang].map(tag => `<span class="mini-tag">#${tag}</span>`).join("")}
+              </div>
+            </div>
+            <div class="card-footer">
+              <button class="btn-card" onclick="openPlaceModal('${p.id}')">${t.detailsBtn}</button>
+              <a class="btn-card primary" href="${p.mapUrl}" target="_blank" rel="noopener noreferrer">${t.mapBtn}</a>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function renderJournal() {
+      document.getElementById("journalGrid").innerHTML = JOURNAL.map(item => `
+        <article class="journal-card">
+          <div class="journal-art" style="background: ${item.artBg};"><span>${item.artLabel}</span></div>
+          <div class="journal-content">
+            <div class="journal-cat">${item.cat[currentLang]}</div>
+            <h3 class="journal-title">${item.title[currentLang]}</h3>
+            <p class="journal-text">${item.text[currentLang]}</p>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function renderReviews() {
+      const list = document.getElementById("reviewsList");
+      const select = document.getElementById("revPlace");
+      select.innerHTML = PLACES.map(p => `<option value="${p.id}">${p.title[currentLang]}</option>`).join("");
+      const all = [...customReviews, ...DEFAULT_REVIEWS];
+      list.innerHTML = all.map(r => {
+        const place = PLACES.find(p => p.id === r.placeId);
+        const placeName = place ? place.title[currentLang] : "";
+        const text = typeof r.text === "string" ? r.text : (r.text[currentLang] || r.text.uz);
+        return `
+          <div class="review-card">
+            <div class="review-top">
+              <div><strong>${escapeHtml(r.name)}</strong>${placeName ? `<span style="color:var(--muted);"> · ${escapeHtml(placeName)}</span>` : ""}</div>
+              <span class="stars">${"★".repeat(r.rating)}${"☆".repeat(5 - r.rating)}</span>
+            </div>
+            <p style="font-size:13.5px; color:#d6d3d1;">${escapeHtml(text)}</p>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function addReview(e) {
+      e.preventDefault();
+      const name = document.getElementById("revName").value.trim();
+      const placeId = document.getElementById("revPlace").value;
+      const rating = Number(document.getElementById("revRating").value);
+      const text = document.getElementById("revText").value.trim();
+      if (!name || !text) return;
+      customReviews.unshift({ id: "r_" + Date.now(), name, placeId, rating, text });
+      localStorage.setItem(STORAGE_REVIEWS, JSON.stringify(customReviews));
+      e.target.reset();
+      renderReviews();
+    }
+
+    function clearAtmoTimer() {
+      if (atmoTimer) { clearInterval(atmoTimer); atmoTimer = null; }
+    }
+
+    function openAtmosphereModal(id, customSec = null) {
+      const p = PLACES.find(item => item.id === id);
+      if (!p) return;
+      clearAtmoTimer();
+      const t = UI[currentLang];
+      atmoDuration = customSec || p.atmoSec || 8;
+      atmoElapsed = 0;
+
+      document.getElementById("modalContent").innerHTML = `
+        <div class="modal-head">
+          <div>
+            <div class="section-kicker">${t.atmoTitle} · ${atmoDuration}s</div>
+            <h2 style="font-size:21px; font-weight:900;">${p.title[currentLang]}</h2>
+          </div>
+          <button class="close-btn" onclick="closeModal()">✕</button>
+        </div>
+        <div class="gallery-tabs">
+          <button class="gallery-tab ${atmoDuration === 5 ? "active" : ""}" onclick="openAtmosphereModal('${p.id}', 5)">5s</button>
+          <button class="gallery-tab ${atmoDuration === 8 ? "active" : ""}" onclick="openAtmosphereModal('${p.id}', 8)">8s</button>
+          <button class="gallery-tab ${atmoDuration === 10 ? "active" : ""}" onclick="openAtmosphereModal('${p.id}', 10)">10s</button>
+        </div>
+        ${p.videoUrl ? `<video class="atmo-video" src="${p.videoUrl}" autoplay muted playsinline loop></video>` : `
+          <div class="atmo-stage" style="background: ${p.gradient};">
+            <div class="atmo-pulse"></div>
+            <div style="position:relative; z-index:2; display:flex; justify-content:space-between; align-items:center; gap:8px;">
+              <span class="badge-tag">▶ ${atmoDuration}s</span>
+              <span class="badge-tag" id="atmoCounter">0.0s / ${atmoDuration}.0s</span>
+            </div>
+            <div style="position:relative; z-index:2; margin-top:16px;">
+              <p style="font-size:15px; font-weight:700; margin-bottom:6px;">${p.atmoCaption[currentLang]}</p>
+              <div class="atmo-progress"><div class="atmo-progress-bar" id="atmoBar"></div></div>
+            </div>
+          </div>
+        `}
+        <p style="font-size:12px; color:var(--muted); margin-bottom:12px;">${t.atmoNote}</p>
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <button class="btn-primary" onclick="openAtmosphereModal('${p.id}', ${atmoDuration})">${t.atmoReplay}</button>
+          <button class="btn-card" style="flex:0 0 auto;" onclick="openPlaceModal('${p.id}', 0)">${t.detailsBtn}</button>
+          <a class="btn-card primary" style="flex:0 0 auto;" href="${p.mapUrl}" target="_blank" rel="noopener noreferrer">${t.mapBtn}</a>
+        </div>
+      `;
+      document.getElementById("modalBackdrop").classList.add("open");
+
+      if (!p.videoUrl) {
+        const step = 0.2;
+        atmoTimer = setInterval(() => {
+          atmoElapsed = Math.min(atmoDuration, +(atmoElapsed + step).toFixed(1));
+          const counterEl = document.getElementById("atmoCounter");
+          const barEl = document.getElementById("atmoBar");
+          if (counterEl) counterEl.textContent = `${atmoElapsed.toFixed(1)}s / ${atmoDuration}.0s`;
+          if (barEl) barEl.style.width = `${(atmoElapsed / atmoDuration) * 100}%`;
+          if (atmoElapsed >= atmoDuration) clearAtmoTimer();
+        }, step * 1000);
+      }
+    }
+
+    function openPlaceModal(id, shotIndex = 0) {
+      const p = PLACES.find(item => item.id === id);
+      if (!p) return;
+      clearAtmoTimer();
+      const t = UI[currentLang];
+      const isSaved = savedIds.includes(p.id);
+      const nearby = PLACES.find(item => item.id === p.nearbyId);
+
+      document.getElementById("modalContent").innerHTML = `
+        <div class="modal-head">
+          <div>
+            <div class="section-kicker">${t.categories[p.category]}</div>
+            <h2 style="font-size:22px; font-weight:900;">${p.title[currentLang]}</h2>
+          </div>
+          <button class="close-btn" onclick="closeModal()">✕</button>
+        </div>
+        <div class="gallery-tabs">
+          ${t.galleryShots.map((label, idx) => `<button class="gallery-tab ${idx === shotIndex ? "active" : ""}" onclick="openPlaceModal('${p.id}', ${idx})">${label}</button>`).join("")}
+          <button class="gallery-tab" onclick="openAtmosphereModal('${p.id}')">${t.atmoBtn}</button>
+        </div>
+        <div class="gallery-preview" style="background: ${p.gradient};">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <span class="badge-tag">${t.galleryShots[shotIndex]}</span>
+            <button class="heart-btn ${isSaved ? "saved" : ""}" onclick="toggleSave('${p.id}'); openPlaceModal('${p.id}', ${shotIndex});">${isSaved ? "♥" : "♡"}</button>
+          </div>
+          <div style="font-size:13px; opacity:0.95; margin-top:16px;">📍 ${p.address[currentLang]}</div>
+        </div>
+        <p style="font-size:14.5px; margin-bottom:12px;">${p.desc[currentLang]}</p>
+        <div class="gem-box" style="margin-bottom:12px;">
+          <span class="gem-label">${t.gemLabel}</span>
+          <span>${p.gem[currentLang]}</span>
+        </div>
+        <div class="info-grid">
+          <div class="info-box"><strong style="display:block; margin-bottom:3px;">${t.hoursLabel}</strong><span>${p.hours[currentLang]}</span></div>
+          <div class="info-box"><strong style="display:block; margin-bottom:3px;">⏱ ${t.duration[currentLang]}</strong><span>${p.address[currentLang]}</span></div>
+        </div>
+        <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:12px;">
+          <a class="btn-primary" href="${p.mapUrl}" target="_blank" rel="noopener noreferrer">${t.mapBtn}</a>
+          <button class="btn-card" style="flex:0 0 auto;" onclick="copyAddress('${p.address[currentLang].replace(/'/g, "\\'")}', this)">${t.copyBtn}</button>
+        </div>
+        ${nearby ? `
+          <div class="nearby-box">
+            <strong>${t.nearbyLabel}</strong> ${nearby.title[currentLang]} (${t.categories[nearby.category]})
+            <button class="btn-card" style="margin-top:8px; width:auto; padding:6px 12px;" onclick="openPlaceModal('${nearby.id}', 0)">${t.detailsBtn}</button>
+          </div>
+        ` : ""}
+      `;
+      document.getElementById("modalBackdrop").classList.add("open");
+    }
+
+    function copyAddress(addr, btn) {
+      navigator.clipboard?.writeText(addr);
+      const original = btn.textContent;
+      btn.textContent = UI[currentLang].copiedText;
+      setTimeout(() => { btn.textContent = original; }, 1400);
+    }
+
+    function closeModal() {
+      clearAtmoTimer();
+      document.getElementById("modalBackdrop").classList.remove("open");
+    }
+
+    function closeModalOnBackdrop(e) {
+      if (e.target.id === "modalBackdrop") closeModal();
+    }
+
+    function escapeHtml(str) {
+      return str.replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
+    }
+
+    function renderAll() {
+      updateSavedCount();
+      renderTabs();
+      renderMoods();
+      renderPlaces();
+      renderJournal();
+      renderReviews();
+    }
+
+    applyTranslations();
+    renderAll();
+  </script>
+</body>
+</html>
