@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jizzax Vibe — Kundalik sayohat jurnali</title>
+<meta name="description" content="Jizzaxdagi somsa, tarixiy joylar, sokin qirg‘oqlar va kafelar: aniq manzillar va har bir joy uchun 10 soniyalik video.">
+<style>
+:root,[data-theme="all"]{
+  --bg:#171412;--card:#241e1b;--ink:#f7efe4;--muted:#d4c3b3;--accent:#e88ca9;--accent2:#f5ebc4;--accent-ink:#1c1416;
+  --soft:#2f2622;--line:#4a3c35;--tag:#3b2930;--tag-ink:#f9c5d5;--r:14px;--arch:90px 90px 14px 14px;--pt:44px;
+  --head:"Palatino Linotype",Palatino,Georgia,serif;
+  --pat:radial-gradient(circle,var(--accent) 2.5px,transparent 3px),var(--soft);--ps:16px 16px;--focus:#f5ebc4;
+}
+[data-theme="food"]{
+  --bg:#f6f6f5;--card:#ffffff;--ink:#141414;--muted:#525252;--accent:#18181b;--accent2:#52525b;--accent-ink:#ffffff;
+  --soft:#f0f0ef;--line:#dcdcdc;--tag:#ededec;--tag-ink:#18181b;--r:22px;--arch:22px;--pt:18px;
+  --head:"Trebuchet MS",system-ui,sans-serif;
+  --pat:radial-gradient(circle,#18181b 2px,transparent 2.5px),#eaeaea;--ps:14px 14px;--focus:#18181b;
+}
+[data-theme="history"]{
+  --bg:#110c06;--card:#3a2e22;--ink:#f3e7d0;--muted:#cdb894;--accent:#d9a441;--accent2:#8a5a2b;--accent-ink:#2a2118;
+  --soft:#2f261c;--line:#5a4731;--tag:#4a3a26;--tag-ink:#f0cf8a;--r:3px;--arch:3px;--pt:18px;
+  --head:Georgia,"Times New Roman",serif;
+  --pat:repeating-linear-gradient(90deg,var(--accent) 0 10px,var(--accent2) 10px 14px,var(--accent) 14px 24px,transparent 24px 30px);--ps:auto;--focus:#fcd34d;
+}
+[data-theme="hidden"]{
+  --bg:#06120c;--card:#14291f;--ink:#e6f4ec;--muted:#a9c7b8;--accent:#5fc79a;--accent2:#2f7a5a;--accent-ink:#08170f;
+  --soft:#1a3326;--line:#2f5846;--tag:#1d3b2d;--tag-ink:#9fe6c4;--r:28px;--arch:28px;--pt:18px;
+  --head:"Gill Sans","Segoe UI",system-ui,sans-serif;
+  --pat:radial-gradient(circle at 10px -3px,transparent 8px,var(--accent) 9px 11px,transparent 12px);--ps:20px 12px;--focus:#fcd34d;
+}
+[data-theme="modern"]{
+  --bg:#050406;--card:#141015;--ink:#f6eef2;--muted:#bfa8b2;--accent:#d96b84;--accent2:#8f3d52;--accent-ink:#fff;
+  --soft:#1e171f;--line:#382832;--tag:#2b1c24;--tag-ink:#f5b3c2;--r:12px;--arch:12px;--pt:18px;
+  --head:"Helvetica Neue",Arial,system-ui,sans-serif;
+  --pat:linear-gradient(90deg,var(--accent2),var(--accent));--ps:auto;--focus:#f5b3c2;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;transition:background .25s,color .25s}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+button{font:inherit;color:inherit}
+#bg{position:fixed;inset:0;width:100%;height:100%;z-index:-1}
+.band{height:14px;background:var(--pat);background-size:var(--ps)}
+.topbar{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.topbar-inner{max-width:1120px;margin:0 auto;padding:12px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{font-family:var(--head);font-weight:800;font-size:20px;color:var(--accent)}
+.lang-group{display:inline-flex;gap:4px;background:var(--soft);padding:3px;border-radius:999px;border:1px solid var(--line)}
+.lang-btn{border:0;background:transparent;color:var(--muted);font-weight:700;font-size:12px;padding:6px 12px;border-radius:999px;cursor:pointer}
+.lang-btn[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.container{max-width:1120px;margin:0 auto;padding:24px 18px 64px}
+.hero{position:relative;overflow:hidden;background:color-mix(in srgb,var(--card) 82%,transparent);backdrop-filter:blur(6px);border:1px solid var(--line);border-radius:var(--r);padding:40px 28px 28px;margin-bottom:24px;display:grid;grid-template-columns:1.4fr 1fr;gap:20px;align-items:center}
+.hero>.band{position:absolute;inset:0 0 auto 0}
+@media(max-width:820px){.hero{grid-template-columns:1fr;padding:34px 20px 20px}}
+.kicker{font-size:13px;font-weight:700;color:var(--accent);margin-bottom:8px}
+.hero h1{font-family:var(--head);font-size:clamp(28px,4.4vw,44px);line-height:1.12;font-weight:800;margin-bottom:10px;text-wrap:balance}
+.hero p{color:var(--muted);font-size:15px;max-width:60ch}
+.panel{background:color-mix(in srgb,var(--soft) 88%,transparent);border:1px solid var(--line);border-radius:var(--arch);padding:var(--pt) 22px 18px}
+.panel h2{font-family:var(--head);font-size:16px;font-weight:800;margin-bottom:8px}
+.panel ul{padding-left:18px;font-size:13.5px;color:var(--muted);display:grid;gap:6px}
+code{background:var(--card);padding:1px 5px;border-radius:5px;font-size:.92em}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.search{flex:1 1 220px;padding:10px 14px;border-radius:999px;border:1px solid var(--line);background:color-mix(in srgb,var(--card) 90%,transparent);color:var(--ink);font:inherit;font-size:14px}
+.chip{border:1px solid var(--line);background:color-mix(in srgb,var(--card) 90%,transparent);padding:9px 15px;border-radius:999px;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap}
+.chip[aria-pressed="true"],.chip[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px;margin-bottom:14px}
+.tabs .n{opacity:.7;margin-left:5px;font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:18px}
+.card{position:relative;overflow:hidden;background:color-mix(in srgb,var(--card) 84%,transparent);backdrop-filter:blur(6px);color:var(--ink);border:1px solid var(--line);border-radius:var(--r);padding:30px 18px 18px;display:flex;flex-direction:column;gap:10px}
+.card::before{content:"";position:absolute;inset:0 0 auto 0;height:12px;background:var(--pat);background-size:var(--ps)}
+.card-top{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12px;color:var(--muted)}
+.tag{font-weight:800;color:var(--tag-ink);background:var(--tag);padding:3px 10px;border-radius:999px;font-size:11px;white-space:nowrap}
+.card h3{font-family:var(--head);font-size:19px;font-weight:800;line-height:1.25}
+.card p{font-size:14px;color:var(--muted)}
+.gem{background:color-mix(in srgb,var(--soft) 88%,transparent);border-left:3px solid var(--accent);padding:9px 12px;border-radius:calc(var(--r)/2);font-size:13px}
+.actions{display:flex;gap:8px;margin-top:auto;padding-top:8px}
+.btn{flex:1;padding:10px 12px;border-radius:calc(var(--r)/1.6);font-size:13px;font-weight:700;cursor:pointer;text-align:center;text-decoration:none;border:1px solid var(--line);background:var(--soft);color:var(--ink)}
+.btn.primary{background:var(--ink);color:var(--card);border-color:var(--ink)}
+.btn.accent{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.btn.icon{flex:0 0 auto;min-width:42px}
+.empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:40px 12px}
+dialog{border:1px solid var(--line);border-radius:var(--r);max-width:600px;width:calc(100% - 32px);padding:22px;background:var(--card);color:var(--ink);margin:auto}
+dialog::backdrop{background:rgba(10,8,6,.72)}
+.modal-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:14px}
+.modal-head h2{font-family:var(--head);font-size:21px;font-weight:800}
+.sub{font-size:13px;color:var(--muted)}
+.close-btn{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--soft);font-size:16px;font-weight:700;cursor:pointer;flex:none}
+video{width:100%;max-height:320px;border-radius:calc(var(--r)/1.4);background:#000;margin-bottom:12px}
+.timer{background:var(--soft);border:1px solid var(--line);border-radius:calc(var(--r)/1.4);padding:16px;margin-bottom:12px}
+.timer-row{display:flex;justify-content:space-between;font-weight:800;font-size:14px}
+.track{height:8px;background:var(--line);border-radius:999px;overflow:hidden;margin-top:10px}
+.fill{height:100%;width:0;background:var(--accent)}
+.warn{color:var(--accent);font-weight:700;font-size:13px;margin-bottom:8px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}body{transition:none}}
+</style>
+</head>
+<body>
+<canvas id="bg" aria-hidden="true"></canvas>
+<header class="topbar">
+  <div class="topbar-inner">
+    <span class="brand">Jizzax Vibe</span>
+    <div class="lang-group" role="group" aria-label="Til / Language / Язык">
+      <button class="lang-btn" data-lang="uz">UZB</button>
+      <button class="lang-btn" data-lang="en">ENG</button>
+      <button class="lang-btn" data-lang="ru">RUS</button>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <section class="hero">
+    <div class="band" aria-hidden="true"></div>
+    <div>
+      <div class="kicker" data-i18n="kicker"></div>
+      <h1 data-i18n="heroTitle"></h1>
+      <p data-i18n="heroSub"></p>
+    </div>
+    <div class="panel">
+      <h2 data-i18n="panelTitle"></h2>
+      <ul>
+        <li data-i18n-html="tip1"></li>
+        <li data-i18n-html="tip2"></li>
+        <li data-i18n-html="tip3"></li>
+      </ul>
+    </div>
+  </section>
+
+  <div class="toolbar">
+    <input class="search" id="search" type="search" autocomplete="off">
+    <button class="chip" id="favOnly" aria-pressed="false"></button>
+  </div>
+  <div class="tabs" id="tabs" role="tablist"></div>
+  <section class="grid" id="grid" aria-live="polite"></section>
+</main>
+
+<dialog id="modal" aria-labelledby="mTitle"></dialog>
+
+<script>
+"use strict";
+
+/* ---------- Matnlar ---------- */
+const I18N = {
+  uz: {
+    kicker:"Sayohat jurnali · Jizzax", heroTitle:"Jizzaxni sokin va aniq yo‘nalishda kashf eting",
+    heroSub:"Aniq manzillar, o‘zgaruvchan jonli fonlar va har bir nuqta uchun 10 soniyalik video.",
+    panelTitle:"10 soniyalik videoni qanday ulash mumkin?",
+    tip1:"O‘sha joyda olingan 10 soniyalik <code>.mp4</code> faylni GitHub’ga yuklang.",
+    tip2:"<code>SPOTS</code> ro‘yxatidagi <code>videoUrl</code> ga fayl yo‘lini yozing.",
+    tip3:"Kartochkadagi <strong>10s video</strong> tugmasini bosib ko‘ring.",
+    search:"Joy yoki manzil bo‘yicha qidirish", favOnly:"♥ Saralanganlar",
+    all:"Barchasi", food:"Ovqatlanish", history:"Tarixiy joylar", hidden:"Yashirin Jizzax", modern:"Zamonaviy kafelar",
+    videoBtn:"10s video", mapBtn:"Xaritada ochish", gem:"E’tiborli jihat:", share:"Nusxa", copied:"Nusxalandi ✓",
+    fav:"Saralanganlarga qo‘shish", unfav:"Saralanganlardan olib tashlash", close:"Yopish",
+    clip:"10 soniyalik video", preview:"10s ko‘rish taymeri",
+    noFile:"Hali .mp4 fayl ulanmagan, shuning uchun 10 soniyalik taymer ishlamoqda. Videoni yuklab, videoUrl ga yo‘lini yozsangiz, shu yerda o‘sha video chiqadi.",
+    loadErr:"Video yuklanmadi. Fayl yo‘lini tekshiring.", replay:"10s qayta boshlash",
+    empty:"Hech narsa topilmadi. Qidiruv yoki toifani o‘zgartirib ko‘ring."
+  },
+  en: {
+    kicker:"Travel journal · Jizzax", heroTitle:"Discover Jizzax with calm, precise directions",
+    heroSub:"Exact addresses, dynamic atmospheric backgrounds and a 10-second video for every stop.",
+    panelTitle:"How do I attach a 10-second video?",
+    tip1:"Upload your 10-second <code>.mp4</code> clip from that place to GitHub.",
+    tip2:"Put the file path into <code>videoUrl</code> in the <code>SPOTS</code> list.",
+    tip3:"Press <strong>10s video</strong> on the card to watch it.",
+    search:"Search by place or address", favOnly:"♥ Saved",
+    all:"All", food:"Food", history:"History", hidden:"Hidden Jizzax", modern:"Modern cafes",
+    videoBtn:"10s video", mapBtn:"Open in Maps", gem:"Local note:", share:"Copy", copied:"Copied ✓",
+    fav:"Save", unfav:"Remove from saved", close:"Close",
+    clip:"10-second video", preview:"10s preview timer",
+    noFile:"No .mp4 linked yet, so a 10-second timer is running. Upload your clip and set videoUrl to play it here.",
+    loadErr:"The video failed to load. Check the file path.", replay:"Replay 10s",
+    empty:"Nothing found. Try another search or category."
+  },
+  ru: {
+    kicker:"Путевой журнал · Джизак", heroTitle:"Откройте Джизак спокойно и точно",
+    heroSub:"Точные адреса, живые меняющиеся фоны и 10-секундное видео для каждой точки.",
+    panelTitle:"Как подключить 10-секундное видео?",
+    tip1:"Загрузите 10-секундный <code>.mp4</code> с места на GitHub.",
+    tip2:"Укажите путь к файлу в <code>videoUrl</code> в списке <code>SPOTS</code>.",
+    tip3:"Нажмите <strong>10с видео</strong> на карточке.",
+    search:"Поиск по месту или адресу", favOnly:"♥ Избранное",
+    all:"Все", food:"Еда", history:"История", hidden:"Скрытый Джизак", modern:"Кафе и рестораны",
+    videoBtn:"10с видео", mapBtn:"Открыть на карте", gem:"Деталь:", share:"Копия", copied:"Скопировано ✓",
+    fav:"В избранное", unfav:"Убрать из избранного", close:"Закрыть",
+    clip:"Видео 10 секунд", preview:"Таймер просмотра 10с",
+    noFile:"Файл .mp4 ещё не привязан, поэтому идёт 10-секундный таймер. Загрузите видео и укажите videoUrl.",
+    loadErr:"Видео не загрузилось. Проверьте путь к файлу.", replay:"Повторить 10с",
+    empty:"Ничего не найдено. Измените поиск или категорию."
+  }
+};
+
+/* ---------- Ma'lumotlar ----------
+   videoUrl — o‘sha joyda olingan 10s video yo‘li (masalan: "videos/somsa.mp4"). Bo‘sh bo‘lsa, taymer chiqadi. */
+const SPOTS = [
+  { id:"f1", category:"food", videoUrl:"", query:"Jizzax Somsa Markazi, Jizzax",
+    place:{uz:"Bog‘don ko‘chasi, 89A, Jizzax",en:"89A Bogdon St, Jizzax",ru:"ул. Богдон, 89А, Джизак"},
+    title:{uz:"Jizzax Somsa Markazi",en:"Jizzax Somsa Center",ru:"Центр Джизакской самсы"},
+    desc:{uz:"Tandir somsasi bilan mashhur manzil.",en:"Well-known spot for traditional tandir somsa.",ru:"Известное место с традиционной тандырной самсой."},
+    gem:{uz:"Tandir ochilgan paytdagi ilk porsiyalar eng issiq bo‘ladi.",en:"Fresh batches right off the tandir are the hottest.",ru:"Первая партия сразу после открытия тандыра — самая горячая."} },
+  { id:"h1", category:"history", videoUrl:"", query:"Qizlartepa, Jizzax",
+    place:{uz:"So‘loqli mahallasi sharqi, Jizzax",en:"East Soloqli, Jizzax",ru:"Восток махалли Солокли, Джизак"},
+    title:{uz:"Qizlartepa yodgorligi",en:"Qizlartepa Monument",ru:"Памятник Кызлартепа"},
+    desc:{uz:"Qadimiy arxeologik tepalik va tarixiy manzilgoh.",en:"Ancient archaeological mound and historic site.",ru:"Древний археологический холм и исторический памятник."},
+    gem:{uz:"Kunduzgi yorug‘likda atrof ufq va tepalik shakli aniq ko‘rinadi.",en:"Daylight makes the surrounding horizon and mound clear.",ru:"Днём хорошо видны рельеф холма и открытый горизонт."} },
+  { id:"hid1", category:"hidden", videoUrl:"", query:"Sangzor daryosi, Jizzax",
+    place:{uz:"Sangzor daryosi bo‘yi, Jizzax",en:"Sangzor Riverbank, Jizzax",ru:"Берег реки Санзар, Джизак"},
+    title:{uz:"Sangzor daryosi bo‘yidagi sokin qirg‘oq",en:"Quiet Sangzor Riverbank",ru:"Тихий берег реки Санзар"},
+    desc:{uz:"Shahar ichidagi daraxtli va nisbatan tinch sohildagi burchak.",en:"Tree-lined, quieter stretch along the river inside the city.",ru:"Спокойный участок у берега реки с деревьями в черте города."},
+    gem:{uz:"Asosiy ko‘prikdan biroz chetga o‘tilsa, shovqin kamayadi.",en:"Stepping slightly away from the main bridge brings calmer air.",ru:"Чуть в стороне от главного моста становится заметно тише."} },
+  { id:"m1", category:"modern", videoUrl:"", query:"Grand Royal Hotel, Jizzax",
+    place:{uz:"Imomov ko‘chasi, Jizzax",en:"Imomov St, Jizzax",ru:"ул. Имомова, Джизак"},
+    title:{uz:"Grand Royal Hotel restorani va kafe-bari",en:"Grand Royal Hotel Restaurant & Cafe-Bar",ru:"Ресторан и кафе-бар Grand Royal Hotel"},
+    desc:{uz:"Kunduzgi uchrashuv va kechki ovqat uchun zamonaviy maskan.",en:"Modern spot for daytime meetups and evening dinner.",ru:"Современное место для дневных встреч и ужина."},
+    gem:{uz:"Markaziy yo‘lga yaqin joylashgani sababli topish oson.",en:"Easy to reach close to central routes.",ru:"Удобно расположен рядом с центральными улицами."} }
+];
+const CATS = ["all","food","history","hidden","modern"];
+
+/* ---------- Yordamchilar ---------- */
+const $ = s => document.querySelector(s);
+const esc = v => String(v).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const store = {
+  get(k, d){ try { const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch { return d; } },
+  set(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch {} }
+};
+const mapUrl = s => "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(s.query);
+
+const saved = store.get("jv-lang", null);
+const hash = location.hash.slice(1);
+const state = {
+  lang: I18N[saved] ? saved : (I18N[navigator.language.slice(0,2)] ? navigator.language.slice(0,2) : "uz"),
+  cat: CATS.includes(hash) ? hash : "all",
+  q: "",
+  favOnly: false,
+  favs: new Set(store.get("jv-favs", []))
+};
+let raf = null, lastFocus = null;
+
+/* ---------- Render ---------- */
+function applyLang(){
+  const t = I18N[state.lang];
+  document.documentElement.lang = state.lang;
+  document.querySelectorAll("[data-i18n]").forEach(el => el.textContent = t[el.dataset.i18n]);
+  document.querySelectorAll("[data-i18n-html]").forEach(el => el.innerHTML = t[el.dataset.i18nHtml]);
+  document.querySelectorAll(".lang-btn").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === state.lang));
+  $("#search").placeholder = t.search;
+  $("#search").setAttribute("aria-label", t.search);
+  $("#favOnly").textContent = t.favOnly;
+}
+
+function visible(){
+  const q = state.q.trim().toLowerCase();
+  return SPOTS.filter(s =>
+    (state.cat === "all" || s.category === state.cat) &&
+    (!state.favOnly || state.favs.has(s.id)) &&
+    (!q || [s.title, s.desc, s.place].some(f => f[state.lang].toLowerCase().includes(q)))
+  );
+}
+
+function renderTabs(){
+  const t = I18N[state.lang];
+  $("#tabs").innerHTML = CATS.map(k => {
+    const n = k === "all" ? SPOTS.length : SPOTS.filter(s => s.category === k).length;
+    return `<button class="chip" role="tab" aria-selected="${state.cat === k}" data-cat="${k}">${esc(t[k])}<span class="n">${n}</span></button>`;
+  }).join("");
+}
+
+function renderGrid(){
+  const t = I18N[state.lang], L = state.lang, items = visible();
+  $("#grid").innerHTML = items.length ? items.map(s => {
+    const on = state.favs.has(s.id);
+    return `<article class="card" data-theme="${s.category}">
+      <div class="card-top"><span class="tag">${esc(t[s.category])}</span><span>${esc(s.place[L])}</span></div>
+      <h3>${esc(s.title[L])}</h3>
+      <p>${esc(s.desc[L])}</p>
+      <div class="gem"><strong>${esc(t.gem)}</strong> ${esc(s.gem[L])}</div>
+      <div class="actions">
+        <button class="btn accent" data-act="video" data-id="${s.id}">${esc(t.videoBtn)}</button>
+        <a class="btn primary" href="${mapUrl(s)}" target="_blank" rel="noopener noreferrer">${esc(t.mapBtn)}</a>
+        <button class="btn icon" data-act="fav" data-id="${s.id}" aria-pressed="${on}" aria-label="${esc(on ? t.unfav : t.fav)}">${on ? "♥" : "♡"}</button>
+      </div>
+    </article>`;
+  }).join("") : `<p class="empty">${esc(t.empty)}</p>`;
+}
+
+function applyTheme(){
+  document.body.dataset.theme = state.cat;
+  if (W && curScene !== state.cat) setScene(state.cat);
+  const k = $(".hero .kicker"), t = I18N[state.lang];
+  k.textContent = state.cat === "all" ? t.kicker : t[state.cat] + " · Jizzax";
+}
+
+function render(){ applyLang(); applyTheme(); renderTabs(); renderGrid(); }
+
+/* ---------- Modal ---------- */
+function stopTimer(){ if (raf) { cancelAnimationFrame(raf); raf = null; } }
+
+function startTimer(){
+  stopTimer();
+  const t0 = performance.now(), total = 10;
+  const step = now => {
+    const e = Math.min(total, (now - t0) / 1000);
+    const sec = $("#sec"), bar = $("#bar");
+    if (!sec || !bar) return;
+    sec.textContent = e.toFixed(1) + "s / 10.0s";
+    bar.style.width = (e / total * 100) + "%";
+    if (e < total) raf = requestAnimationFrame(step);
+  };
+  raf = requestAnimationFrame(step);
+}
+
+function modalHTML(s, videoFailed){
+  const t = I18N[state.lang], L = state.lang;
+  const player = s.videoUrl && !videoFailed
+    ? `<video src="${esc(s.videoUrl)}" controls autoplay muted playsinline preload="metadata"></video>`
+    : `${videoFailed ? `<p class="warn">${esc(t.loadErr)}</p>` : ""}
+       <div class="timer">
+         <div class="timer-row"><span>${esc(t.preview)}</span><span id="sec">0.0s / 10.0s</span></div>
+         <p class="sub" style="margin-top:8px">${esc(t.noFile)}</p>
+         <div class="track"><div class="fill" id="bar"></div></div>
+       </div>
+       <button class="btn primary" style="width:100%" data-act="replay">${esc(t.replay)}</button>`;
+  return `<div class="modal-head">
+      <div>
+        <div class="kicker">${esc(t.clip)}</div>
+        <h2 id="mTitle">${esc(s.title[L])}</h2>
+        <div class="sub">${esc(s.place[L])}</div>
+      </div>
+      <button class="close-btn" data-act="close" aria-label="${esc(t.close)}">✕</button>
+    </div>
+    ${player}
+    <div class="actions">
+      <a class="btn primary" href="${mapUrl(s)}" target="_blank" rel="noopener noreferrer">${esc(t.mapBtn)}</a>
+      <button class="btn" data-act="share" data-id="${s.id}">${esc(t.share)}</button>
+    </div>`;
+}
+
+function openModal(id, videoFailed = false){
+  const s = SPOTS.find(x => x.id === id);
+  if (!s) return;
+  const dlg = $("#modal");
+  stopTimer();
+  dlg.dataset.id = id; dlg.dataset.theme = s.category;
+  dlg.innerHTML = modalHTML(s, videoFailed);
+  if (!dlg.open) { lastFocus = document.activeElement; dlg.showModal(); }
+  const v = dlg.querySelector("video");
+  if (v) v.addEventListener("error", () => openModal(id, true), { once: true });
+  else startTimer();
+}
+
+function closeModal(){ const d = $("#modal"); if (d.open) d.close(); }
+
+$("#modal").addEventListener("close", () => {
+  stopTimer();
+  $("#modal").innerHTML = "";
+  if (lastFocus && lastFocus.isConnected) lastFocus.focus();
+});
+$("#modal").addEventListener("click", e => { if (e.target === e.currentTarget) closeModal(); });
+
+/* ---------- Hodisalar ---------- */
+document.addEventListener("click", e => {
+  const lb = e.target.closest(".lang-btn");
+  if (lb) { state.lang = lb.dataset.lang; store.set("jv-lang", state.lang); render(); return; }
+
+  const tab = e.target.closest("[data-cat]");
+  if (tab) { state.cat = tab.dataset.cat; history.replaceState(null, "", "#" + state.cat); applyTheme(); renderTabs(); renderGrid(); return; }
+
+  if (e.target.closest("#favOnly")) {
+    state.favOnly = !state.favOnly;
+    $("#favOnly").setAttribute("aria-pressed", state.favOnly);
+    renderGrid(); return;
+  }
+
+  const btn = e.target.closest("[data-act]");
+  if (!btn) return;
+  const { act, id } = btn.dataset;
+  if (act === "video") openModal(id);
+  else if (act === "replay") startTimer();
+  else if (act === "close") closeModal();
+  else if (act === "fav") {
+    state.favs.has(id) ? state.favs.delete(id) : state.favs.add(id);
+    store.set("jv-favs", [...state.favs]);
+    renderGrid();
+    const again = document.querySelector(`[data-act="fav"][data-id="${id}"]`);
+    if (again) again.focus({ preventScroll: true });
+  }
+  else if (act === "share") {
+    const s = SPOTS.find(x => x.id === id), t = I18N[state.lang];
+    const done = () => { btn.textContent = t.copied; setTimeout(() => { btn.textContent = t.share; }, 1500); };
+    if (navigator.clipboard) navigator.clipboard.writeText(mapUrl(s)).then(done, () => {});
+  }
+});
+
+$("#search").addEventListener("input", e => { state.q = e.target.value; renderGrid(); });
+
+/* ---------- 3 ta asosiy fon:
+   1) Oy + pushti gilos shoxlari (all)
+   2) Oq fonda mayda qora yurakchalar (food)
+   3) Qora fonda pushti tutun bulutlari, uchqunlar va kapalaklar (modern) ---------- */
+const THEMES = {
+  all:{scene:"moon",sky:["#4c433e","#171412"],petal:"#f6b0c6",bloom:"#e88ca9",moon:"#f5ebc4"},
+  food:{scene:"hearts",bg:"#f6f6f5",heart:"18,18,18"},
+  history:{scene:"moon",sky:["#4a3a22","#110c06"],petal:"#ecc872",bloom:"#c99a3d",moon:"#f5e3a6"},
+  hidden:{scene:"moon",sky:["#24493a","#06120c"],petal:"#a8ecc9",bloom:"#4fae82",moon:"#ecf7dc"},
+  modern:{scene:"fly",bg:"#050406",pink:"196,88,108"}
+};
+const cv = $("#bg"), g = cv.getContext("2d");
+const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+let W = 0, H = 0, D = 1, cfg = THEMES.all, base = null, things = [], loop = 0, curScene = "";
+const rnd = (a, b) => a + Math.random() * (b - a);
+const seeded = n => () => (n = (n * 16807) % 2147483647) / 2147483647;
+
+function buildMoon(){
+  base = document.createElement("canvas");
+  base.width = W * D; base.height = H * D;
+  const c = base.getContext("2d"); c.scale(D, D);
+  const r = seeded(7), mx = W * .30, my = H * .56, R = Math.min(W, H) * .095;
+  const sky = c.createRadialGradient(mx, my, R * .6, mx, my, Math.max(W, H) * .85);
+  sky.addColorStop(0, cfg.sky[0]); sky.addColorStop(1, cfg.sky[1]);
+  c.fillStyle = sky; c.fillRect(0, 0, W, H);
+  const glow = c.createRadialGradient(mx, my, R * .85, mx, my, R * 3.2);
+  glow.addColorStop(0, cfg.moon + "70"); glow.addColorStop(1, cfg.moon + "00");
+  c.fillStyle = glow; c.fillRect(0, 0, W, H);
+  c.fillStyle = cfg.moon; c.beginPath(); c.arc(mx, my, R, 0, 7); c.fill();
+  c.lineCap = "round";
+  const L = Math.min(W, H) * .18;
+  const roots = [[0, H * .14, .32], [W, H * .06, 2.68], [W, H * .95, -2.35], [0, H * .92, -.78], [W * .52, 0, 1.55]];
+  const grow = (x, y, a, l, w, d) => {
+    if (d <= 0) return;
+    const x2 = x + Math.cos(a) * l, y2 = y + Math.sin(a) * l;
+    c.strokeStyle = "#120d0b"; c.lineWidth = w;
+    c.beginPath(); c.moveTo(x, y); c.lineTo(x2, y2); c.stroke();
+    if (d <= 4) for (let k = 0; k < 6; k++){
+      c.fillStyle = k % 2 === 0 ? cfg.bloom : cfg.petal;
+      c.globalAlpha = .58 + r() * .38;
+      c.beginPath(); c.arc(x2 + (r() - .5) * 18, y2 + (r() - .5) * 18, 1.6 + r() * 3.2, 0, 7); c.fill();
+    }
+    c.globalAlpha = 1;
+    for (let i = r() < .28 ? 3 : 2; i--;) grow(x2, y2, a + (r() - .5) * 1.18, l * (.68 + r() * .14), w * .7, d - 1);
+  };
+  roots.forEach(([x, y, a]) => grow(x, y, a, L * 1.65, Math.max(5, W / 115), 7));
+}
+
+function initThings(){
+  things = [];
+  const n = Math.min(85, W * H / 11500);
+  if (cfg.scene === "moon") {
+    for (let i = 0; i < n; i++) things.push({x:rnd(0,W),y:rnd(-H,H),s:rnd(3,6.5),vy:rnd(.28,.85),sw:rnd(0,6),a:rnd(0,6)});
+  } else if (cfg.scene === "hearts") {
+    for (let i = 0; i < n * 1.7; i++){
+      const s = rnd(1.8, 9.5);
+      things.push({x:rnd(0,W),y:rnd(-H,H),s,vy:s*.05+.22,sw:rnd(0,6),al:rnd(.45,1)});
+    }
+  } else {
+    for (let i = 0; i < 20; i++) things.push({k:"s",x:W*(.42+rnd(-.08,.48)),y:rnd(H*.1,H*1.25),r:rnd(55,145),vy:rnd(.22,.55),al:rnd(.12,.26)});
+    for (let i = 0; i < 9; i++) things.push({k:"b",x:rnd(0,W),y:rnd(0,H),s:rnd(8,16),vy:rnd(.32,.85),ph:rnd(0,6),sw:rnd(0,6)});
+    for (let i = 0; i < 85; i++) things.push({k:"p",x:rnd(0,W),y:rnd(0,H),s:rnd(.7,2.0),vy:rnd(.18,.75),ph:rnd(0,6)});
+  }
+}
+
+function draw(){
+  g.setTransform(D, 0, 0, D, 0, 0);
+  if (cfg.scene === "moon"){
+    g.drawImage(base, 0, 0, W, H);
+    g.fillStyle = cfg.petal; g.globalAlpha = .78;
+    for (const p of things){
+      p.y += p.vy; p.sw += .02; p.x += Math.sin(p.sw) * .5; p.a += .02;
+      if (p.y > H + 10){ p.y = -10; p.x = rnd(0, W); }
+      g.save(); g.translate(p.x, p.y); g.rotate(p.a);
+      g.beginPath(); g.ellipse(0, 0, p.s, p.s * .55, 0, 0, 7); g.fill(); g.restore();
+    }
+    g.globalAlpha = 1;
+  } else if (cfg.scene === "hearts"){
+    g.fillStyle = cfg.bg; g.fillRect(0, 0, W, H);
+    for (const h of things){
+      h.y += h.vy; h.sw += .015; h.x += Math.sin(h.sw) * .28;
+      if (h.y > H + 20){ h.y = -20; h.x = rnd(0, W); }
+      const s = h.s; g.fillStyle = `rgba(${cfg.heart},${h.al})`;
+      g.save(); g.translate(h.x, h.y); g.beginPath(); g.moveTo(0, s * .9);
+      g.bezierCurveTo(-s * 1.2, s * .1, -s * .7, -s * .8, 0, -s * .3);
+      g.bezierCurveTo(s * .7, -s * .8, s * 1.2, s * .1, 0, s * .9); g.fill(); g.restore();
+    }
+  } else {
+    g.fillStyle = cfg.bg; g.fillRect(0, 0, W, H);
+    for (const p of things){
+      if (p.k === "s"){
+        p.y -= p.vy; p.r += .10;
+        if (p.y < -p.r){ p.y = H + p.r; p.x = W * (.42 + rnd(-.08, .48)); p.r = rnd(55, 145); }
+        const gr = g.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r);
+        gr.addColorStop(0, `rgba(${cfg.pink},${p.al})`); gr.addColorStop(1, `rgba(${cfg.pink},0)`);
+        g.fillStyle = gr; g.fillRect(p.x - p.r, p.y - p.r, p.r * 2, p.r * 2);
+      } else if (p.k === "b"){
+        p.y -= p.vy; p.sw += .02; p.ph += .2; p.x += Math.sin(p.sw) * .8;
+        if (p.y < -30){ p.y = H + 30; p.x = rnd(0, W); }
+        const s = p.s; g.save(); g.translate(p.x, p.y); g.rotate(Math.sin(p.sw) * .4);
+        g.fillStyle = `rgb(232,126,148)`;
+        for (const side of [-1, 1]){
+          g.save(); g.scale(side * (.3 + .7 * Math.abs(Math.sin(p.ph))), 1);
+          g.beginPath(); g.ellipse(s * .6, -s * .35, s * .7, s * .45, -.5, 0, 7); g.fill();
+          g.beginPath(); g.ellipse(s * .45, s * .4, s * .45, s * .35, .4, 0, 7); g.fill(); g.restore();
+        }
+        g.restore();
+      } else {
+        p.y -= p.vy; p.ph += .05;
+        if (p.y < -5){ p.y = H + 5; p.x = rnd(0, W); }
+        g.fillStyle = `rgba(255,225,235,${.35 + .6 * Math.abs(Math.sin(p.ph))})`; g.fillRect(p.x, p.y, p.s, p.s);
+      }
+    }
+  }
+}
+
+function setScene(name){
+  curScene = name; cfg = THEMES[name] || THEMES.all;
+  initThings();
+  if (cfg.scene === "moon") buildMoon();
+  cancelAnimationFrame(loop); draw();
+  if (!still){ const f = () => { draw(); loop = requestAnimationFrame(f); }; loop = requestAnimationFrame(f); }
+}
+function resize(){
+  D = Math.min(devicePixelRatio || 1, 1.5); W = innerWidth; H = innerHeight;
+  cv.width = W * D; cv.height = H * D; setScene(state.cat);
+}
+let rt;
+addEventListener("resize", () => {
+  clearTimeout(rt);
+  rt = setTimeout(() => { if (innerWidth !== W || Math.abs(innerHeight - H) > 150) resize(); }, 150);
+});
+resize();
+
+render();
+</script>
+</body>
+</html>
